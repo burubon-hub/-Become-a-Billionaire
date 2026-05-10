@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to Billions 💰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#f5c842;--gold2:#e8a000;--dark:#0a0a0f;--panel:#13131f;--panel2:#1a1a2e;
+  --green:#00e676;--red:#ff1744;--blue:#40c4ff;--purple:#ce93d8;--text:#e8e8f0;--dim:#888899;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+/* ===== BROWSER RESET - fixes color loss when opened as local file ===== */
+button{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+}
+input{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+}
+/* Force color rendering on all colored buttons */
+.sbtn.buy{background:#00e676 !important;color:#000 !important;}
+.sbtn.sell{background:#ff1744 !important;color:#fff !important;}
+.abtn.collect{background:#00e676 !important;color:#000 !important;}
+.abtn.upgrade{background:#f5c842 !important;color:#000 !important;}
+.abtn.open{background:#40c4ff !important;color:#000 !important;}
+.gbtn.purple{background:#ce93d8 !important;color:#000 !important;}
+.gbtn.gold{background:#f5c842 !important;color:#000 !important;}
+.gbtn.green{background:#00e676 !important;color:#000 !important;}
+.gbtn.red{background:#ff1744 !important;color:#fff !important;}
+.lup-btn{background:#f5c842 !important;color:#000 !important;}
+.offline-close{background:#f5c842 !important;color:#000 !important;}
+.p-overlay-confirm{background:linear-gradient(135deg,#7b1fa2,#e040fb) !important;color:#fff !important;}
+#prestige-btn.ready{background:linear-gradient(135deg,#7b1fa2,#e040fb) !important;color:#fff !important;}
+#spin-btn{background:#ce93d8 !important;color:#000 !important;}
+#roulette-btn{background:#ce93d8 !important;color:#000 !important;}
+/* Header color */
+#total-money{color:#00e676 !important;}
+/* Tab active color */
+.tab.active{color:#f5c842 !important;border-bottom-color:#f5c842 !important;}
+/* Stock card colors */
+.stock-card{background:#1a1a2e !important;border:1px solid #2a2a40 !important;}
+/* Business card */
+.biz-item{background:#1a1a2e !important;}
+/* Prestige stars */
+.p-star.done{background:rgba(206,147,216,.25) !important;border-color:#ce93d8 !important;}
+/* Progress bars */
+.prog-fill{background:linear-gradient(90deg,#00e676,#40c4ff) !important;}
+.prestige-fill{background:linear-gradient(90deg,#ce93d8,#f5c842) !important;}
+.mult-bar-fill{background:linear-gradient(90deg,#ce93d8,#f5c842) !important;}
+.lbar-fill{background:#40c4ff !important;}
+body{background:var(--dark);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden;}
+
+header{background:linear-gradient(90deg,#0a0a0f,#1a1030,#0a0a0f);border-bottom:2px solid var(–gold2);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 30px rgba(245,200,66,.15);gap:8px;}
+header h1{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.2rem;color:var(–gold);letter-spacing:2px;white-space:nowrap;}
+#total-money{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.5rem;color:var(–green);text-shadow:0 0 15px rgba(0,230,118,.4);transition:transform .15s;}
+#total-money.pop{transform:scale(1.12);}
+
+.tabs{display:flex;background:var(–panel);border-bottom:1px solid #333;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.tab{padding:11px 14px;cursor:pointer;font-weight:700;color:var(–dim);border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;font-size:0.82rem;}
+.tab.active{color:var(–gold);border-bottom-color:var(–gold);}
+
+.page{display:none;padding:14px;max-width:820px;margin:0 auto;}
+.page.active{display:block;}
+
+.card{background:var(–panel);border:1px solid #2a2a40;border-radius:12px;padding:14px;margin-bottom:12px;}
+.card h2{font-size:.93rem;color:var(–gold);margin-bottom:12px;font-weight:700;letter-spacing:1px;}
+
+/* EVENT TICKER */
+#event-ticker{background:linear-gradient(90deg,#1a0a30,#0a1a30);border:1px solid var(–purple);border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:.8rem;display:flex;align-items:center;gap:8px;min-height:36px;}
+#event-ticker .tick-label{color:var(–purple);font-weight:700;white-space:nowrap;}
+#event-text{color:var(–text);animation:fade-in .5s;}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+/* PRESTIGE */
+#prestige-banner{background:linear-gradient(135deg,#100520,#1e0a3a);border:2px solid var(–purple);border-radius:14px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden;}
+#prestige-banner::before{content:’’;position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(206,147,216,.03) 12px,rgba(206,147,216,.03) 24px);pointer-events:none;}
+.prestige-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.prestige-title{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1rem;color:var(–purple);letter-spacing:1px;}
+.prestige-count{background:linear-gradient(135deg,#7b1fa2,#ce93d8);color:#fff;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:.88rem;padding:3px 12px;border-radius:20px;}
+.prestige-stars{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px;}
+.p-star{width:22px;height:22px;border-radius:4px;font-size:.82rem;display:flex;align-items:center;justify-content:center;background:#1a1a2e;border:1px solid #333;transition:all .3s;}
+.p-star.done{background:rgba(206,147,216,.25);border-color:var(–purple);}
+.p-star.next{background:rgba(245,200,66,.15);border-color:var(–gold2);animation:pulse-star 1.2s infinite;}
+@keyframes pulse-star{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,.4)}50%{box-shadow:0 0 0 4px rgba(245,200,66,.1)}}
+.prestige-info{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.p-info-box{flex:1;min-width:75px;background:rgba(0,0,0,.3);border-radius:8px;padding:7px 10px;text-align:center;}
+.p-info-box .p-label{font-size:.66rem;color:var(–dim);margin-bottom:3px;}
+.p-info-box .p-val{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:.95rem;}
+.prestige-bar-wrap{margin-bottom:10px;}
+.prestige-bar-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(–dim);margin-bottom:4px;}
+.prestige-bar{height:10px;background:#1a1a2e;border-radius:5px;overflow:hidden;border:1px solid #2a2a40;}
+.prestige-fill{height:100%;background:linear-gradient(90deg,var(–purple),var(–gold));border-radius:5px;transition:width .4s;}
+#prestige-btn{width:100%;padding:13px;border:none;border-radius:10px;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;transition:all .2s;}
+#prestige-btn.ready{background:linear-gradient(135deg,#7b1fa2,#e040fb);color:#fff;animation:glow-btn 2s infinite;}
+@keyframes glow-btn{0%,100%{box-shadow:0 4px 20px rgba(206,147,216,.3)}50%{box-shadow:0 4px 35px rgba(206,147,216,.7)}}
+#prestige-btn.not-ready{background:#1a1a2e;color:var(–dim);border:1px solid #333;cursor:not-allowed;}
+
+/* MULT BAR */
+#mult-display{display:flex;align-items:center;gap:10px;background:var(–panel);border:1px solid #2a2a40;border-radius:10px;padding:10px 14px;margin-bottom:12px;}
+#mult-display .ml{font-size:.73rem;color:var(–dim);}
+#mult-val{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.4rem;color:var(–gold);text-shadow:0 0 10px rgba(245,200,66,.5);}
+.mult-bar-wrap{flex:1;height:8px;background:#1a1a2e;border-radius:4px;overflow:hidden;}
+.mult-bar-fill{height:100%;background:linear-gradient(90deg,var(–purple),var(–gold));border-radius:4px;transition:width .5s;}
+
+/* CLICKER */
+#clicker-btn{width:100%;height:110px;background:linear-gradient(135deg,#1a1a2e,#2a2040);border:3px solid var(–gold2);border-radius:16px;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:2rem;color:var(–gold);cursor:pointer;transition:all .08s;box-shadow:0 0 20px rgba(245,200,66,.2);margin-bottom:12px;-webkit-tap-highlight-color:transparent;}
+#clicker-btn:active{transform:scale(.95);box-shadow:0 0 40px rgba(245,200,66,.5);}
+.click-stats{display:flex;gap:8px;flex-wrap:wrap;}
+.stat-badge{background:var(–panel2);border-radius:8px;padding:8px 10px;font-size:.75rem;flex:1;min-width:75px;text-align:center;}
+.stat-badge span{display:block;color:var(–dim);font-size:.64rem;margin-bottom:2px;}
+.stat-badge strong{color:var(–green);font-size:.88rem;}
+
+/* UPGRADES */
+.upgrade-item{display:flex;align-items:center;gap:10px;background:var(–panel2);border-radius:10px;padding:9px 12px;cursor:pointer;border:1px solid #2a2a40;transition:all .2s;margin-bottom:7px;}
+.upgrade-item:hover:not(.disabled){border-color:var(–gold2);}
+.upgrade-item.disabled{opacity:.38;cursor:not-allowed;}
+.upgrade-icon{font-size:1.35rem;}
+.upgrade-info{flex:1;}
+.upgrade-info .name{font-weight:700;font-size:.84rem;}
+.upgrade-info .desc{font-size:.68rem;color:var(–dim);}
+.upgrade-cost{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;color:var(–gold);font-size:.88rem;}
+
+/* LEVELS */
+.level-section{margin-top:14px;}
+.level-section h3{font-size:.82rem;color:var(–blue);margin-bottom:8px;font-weight:700;letter-spacing:.5px;}
+.level-bar-wrap{background:var(–panel2);border-radius:8px;padding:10px 12px;margin-bottom:8px;border:1px solid #2a2a40;}
+.level-bar-label{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:5px;}
+.level-bar-label .lname{color:var(–text);font-weight:700;}
+.level-bar-label .lval{color:var(–gold);}
+.lbar{height:7px;background:#2a2a40;border-radius:4px;overflow:hidden;}
+.lbar-fill{height:100%;border-radius:4px;transition:width .4s;}
+.lup-btn{margin-top:6px;padding:5px 14px;border:none;border-radius:6px;background:var(–gold);color:#000;font-weight:700;font-size:.74rem;cursor:pointer;transition:opacity .2s;}
+.lup-btn:hover{opacity:.82;}
+.lup-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+/* STOCKS */
+.stock-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+.stock-card{background:var(–panel2);border-radius:10px;padding:10px;border:1px solid #2a2a40;transition:border-color .3s;}
+.stock-card.crash{border-color:var(–red);box-shadow:0 0 10px rgba(255,23,68,.3);}
+.stock-card.boom{border-color:var(–green);box-shadow:0 0 10px rgba(0,230,118,.3);}
+.stock-name{font-weight:700;font-size:.82rem;margin-bottom:3px;}
+.stock-price{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.12rem;}
+.stock-change{font-size:.7rem;margin-top:2px;}
+.stock-change.up{color:var(–green);}
+.stock-change.dn{color:var(–red);}
+.stock-owned{font-size:.67rem;color:var(–dim);margin:4px 0;}
+.stock-event-badge{font-size:.65rem;padding:2px 7px;border-radius:10px;font-weight:700;margin-bottom:4px;display:inline-block;}
+.stock-event-badge.crash{background:rgba(255,23,68,.2);color:var(–red);}
+.stock-event-badge.boom{background:rgba(0,230,118,.2);color:var(–green);}
+.stock-actions{display:flex;gap:5px;margin-top:6px;}
+.sbtn{flex:1;padding:5px;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:.72rem;font-family:‘Inter’,-apple-system,BlinkMacSystemFont,‘Segoe UI’,Arial,sans-serif;}
+.sbtn.buy{background:var(–green);color:#000;}
+.sbtn.sell{background:var(–red);color:#fff;}
+#portfolio-box{background:var(–panel2);border-radius:10px;padding:10px;margin-top:8px;}
+#portfolio-box h3{font-size:.76rem;color:var(–dim);margin-bottom:4px;}
+#portfolio-val{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.2rem;color:var(–blue);}
+
+/* BUSINESS */
+.biz-item{background:var(–panel2);border-radius:10px;padding:12px;border:1px solid #2a2a40;margin-bottom:9px;}
+.biz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.biz-name{font-weight:700;font-size:.86rem;}
+.biz-lv{font-size:.68rem;color:var(–gold);background:rgba(245,200,66,.15);padding:2px 8px;border-radius:10px;}
+.biz-income{font-size:.74rem;color:var(–green);margin-bottom:6px;}
+.prog-bar{height:6px;background:#2a2a40;border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(–green),var(–blue));border-radius:3px;transition:width .3s;}
+.biz-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.abtn{padding:5px 11px;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:.74rem;font-family:‘Inter’,-apple-system,BlinkMacSystemFont,‘Segoe UI’,Arial,sans-serif;transition:opacity .2s;}
+.abtn:hover{opacity:.82;}
+.abtn.collect{background:var(–green);color:#000;}
+.abtn.upgrade{background:var(–gold);color:#000;}
+.abtn.open{background:var(–blue);color:#000;}
+.abtn:disabled{opacity:.3;cursor:not-allowed;background:#2a2a40 !important;color:var(–dim) !important;}
+
+/* CASINO */
+.casino-h{font-size:.86rem;color:var(–purple);margin-bottom:8px;font-weight:700;}
+.bet-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+.bet-in{background:#1a1a2e;border:1px solid #3a3a50;color:#e8e8f0;padding:7px 10px;border-radius:8px;font-size:.84rem;width:128px;font-family:‘Inter’,-apple-system,BlinkMacSystemFont,‘Segoe UI’,Arial,sans-serif;}
+.presets{display:flex;gap:4px;flex-wrap:wrap;}
+.pbtn{padding:5px 9px;background:#1a1a2e;border:1px solid #3a3a50;color:#aaaaaa;border-radius:6px;cursor:pointer;font-size:.68rem;transition:all .2s;}
+.pbtn:hover{color:var(–gold);border-color:var(–gold2);}
+
+/* SLOTS */
+.slot-wrap{display:flex;gap:8px;justify-content:center;margin:10px 0;}
+.reel{width:66px;height:66px;background:var(–panel2);border:2px solid #3a3a50;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.reel.spinning{animation:reel-spin .09s linear infinite;}
+@keyframes reel-spin{0%{transform:translateY(-4px);opacity:.6}50%{transform:translateY(4px);opacity:1}100%{transform:translateY(-4px);opacity:.6}}
+
+/* ROULETTE */
+#roulette-canvas{display:block;margin:0 auto 8px;border-radius:50%;box-shadow:0 0 25px rgba(206,147,216,.3);}
+.r-choices{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.r-choice{padding:7px 12px;border:2px solid #3a3a50;border-radius:8px;cursor:pointer;font-weight:700;font-size:.78rem;background:transparent;color:var(–text);transition:all .2s;}
+.r-choice.sel{border-color:var(–purple);color:var(–purple);background:rgba(206,147,216,.1);}
+
+/* PLINKO */
+#plinko-canvas{display:block;margin:0 auto;border-radius:8px;border:1px solid #2a2a40;}
+.plinko-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.plinko-risk{display:flex;gap:5px;}
+.risk-btn{padding:5px 12px;border:1px solid #3a3a50;border-radius:6px;background:#1a1a2e;color:#aaaaaa;font-size:.72rem;cursor:pointer;font-weight:700;transition:all .2s;}
+.risk-btn.active{color:#000;}
+.risk-btn.low.active{background:#00e676;border-color:#00e676;}
+.risk-btn.med.active{background:#f5c842;border-color:#f5c842;}
+.risk-btn.high.active{background:#ff1744;border-color:#ff1744;}
+.risk-btn.insane.active{background:#ce93d8;border-color:#ce93d8;}
+.multi-drop{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(–dim);}
+.multi-drop select{background:var(–panel2);border:1px solid #3a3a50;color:var(–text);padding:4px 8px;border-radius:6px;font-family:‘Inter’,-apple-system,BlinkMacSystemFont,‘Segoe UI’,Arial,sans-serif;font-size:.74rem;}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:10px;background:var(–panel2);border-radius:8px;padding:9px 12px;margin-bottom:6px;border:1px solid #2a2a40;}
+.lb-rank{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.1rem;color:var(–dim);min-width:28px;}
+.lb-rank.gold{color:#ffd700;}
+.lb-rank.silver{color:#c0c0c0;}
+.lb-rank.bronze{color:#cd7f32;}
+.lb-name{flex:1;font-weight:700;font-size:.86rem;}
+.lb-money{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:.96rem;color:var(–green);}
+.lb-prestige{font-size:.68rem;color:var(–purple);margin-left:6px;}
+#lb-name-input{background:var(–panel2);border:1px solid #3a3a50;color:var(–text);padding:8px 12px;border-radius:8px;font-family:‘Inter’,-apple-system,BlinkMacSystemFont,‘Segoe UI’,Arial,sans-serif;font-size:.88rem;width:160px;}
+.save-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+.save-indicator{font-size:.72rem;color:var(–dim);flex:1;}
+.save-indicator.saved{color:var(–green);}
+
+/* GAME BUTTONS */
+.gbtn{padding:9px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:900;font-size:.93rem;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;letter-spacing:1px;transition:all .15s;}
+.gbtn:hover{opacity:.85;transform:translateY(-1px);}
+.gbtn:active{transform:scale(.97);}
+.gbtn.purple{background:var(–purple);color:#000;}
+.gbtn.gold{background:var(–gold);color:#000;}
+.gbtn.green{background:var(–green);color:#000;}
+.gbtn.red{background:var(–red);color:#fff;}
+
+/* FLOAT */
+#fc{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.ft{position:absolute;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.1rem;font-weight:700;pointer-events:none;animation:ft-up 1.3s ease-out forwards;}
+@keyframes ft-up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(1.3)}}
+
+/* EVENT FLASH */
+#event-flash{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:900;padding:10px 24px;border-radius:10px;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1rem;letter-spacing:1px;display:none;text-align:center;pointer-events:none;}
+#event-flash.show{display:block;animation:flash-in 3.5s ease-out forwards;}
+@keyframes flash-in{0%{opacity:0;transform:translateX(-50%) scale(.7)}10%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.95)}}
+
+/* LOG */
+#log-box{background:var(–panel2);border-radius:8px;padding:10px;height:150px;overflow-y:auto;font-size:.73rem;color:var(–dim);}
+#log-box p{padding:2px 0;border-bottom:1px solid #1e1e2e;}
+#log-box p:last-child{border:none;}
+#log-box p.win{color:var(–green);}
+#log-box p.lose{color:var(–red);}
+#log-box p.info{color:var(–blue);}
+#log-box p.prestige{color:var(–purple);font-weight:700;}
+#log-box p.event{color:var(–gold);font-weight:700;}
+
+/* PRESTIGE OVERLAY */
+#prestige-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.88);align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px;}
+#prestige-overlay.show{display:flex;}
+.p-overlay-title{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:2.2rem;color:var(–purple);text-shadow:0 0 40px rgba(206,147,216,.8);animation:p-pop .4s ease-out;}
+@keyframes p-pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.p-overlay-sub{font-size:.95rem;color:var(–gold);line-height:1.7;}
+.p-overlay-note{font-size:.78rem;color:var(–dim);}
+.p-overlay-confirm{padding:14px 40px;background:linear-gradient(135deg,#7b1fa2,#e040fb);border:none;border-radius:12px;color:#fff;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.15rem;cursor:pointer;letter-spacing:2px;box-shadow:0 0 30px rgba(206,147,216,.5);margin-top:4px;}
+.p-overlay-cancel{background:none;border:none;color:var(–dim);cursor:pointer;font-size:.8rem;margin-top:-6px;}
+
+@media(max-width:480px){
+.stock-grid{grid-template-columns:1fr;}
+#roulette-canvas{width:200px!important;height:200px!important;}
+.prestige-info{gap:5px;}
+#plinko-canvas{width:300px;height:320px;}
+}
+
+/* ====== STAFF ====== */
+.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.staff-card{background:var(–panel2);border-radius:10px;padding:10px;border:2px solid #2a2a40;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.staff-card:hover{border-color:var(–gold2);}
+.staff-card.owned{border-color:var(–green);}
+.staff-rarity{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:8px;display:inline-block;margin-bottom:5px;}
+.rarity-normal{background:rgba(136,136,153,.2);color:#aaa;}
+.rarity-rare{background:rgba(64,196,255,.2);color:var(–blue);}
+.rarity-epic{background:rgba(206,147,216,.2);color:var(–purple);}
+.rarity-legendary{background:rgba(245,200,66,.2);color:var(–gold);}
+.rarity-mythic{background:rgba(255,23,68,.2);color:var(–red);}
+.staff-name{font-weight:700;font-size:.84rem;margin-bottom:3px;}
+.staff-desc{font-size:.68rem;color:var(–dim);margin-bottom:6px;line-height:1.4;}
+.staff-cost{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:.9rem;color:var(–gold);}
+.staff-owned-badge{position:absolute;top:6px;right:6px;font-size:.65rem;background:var(–green);color:#000;padding:1px 6px;border-radius:8px;font-weight:700;}
+/* ====== ACHIEVEMENTS ====== */
+.ach-list{display:flex;flex-direction:column;gap:7px;}
+.ach-row{display:flex;align-items:center;gap:10px;background:var(–panel2);border-radius:10px;padding:10px 12px;border:1px solid #2a2a40;transition:all .3s;}
+.ach-row.unlocked{border-color:var(–gold);background:rgba(245,200,66,.05);}
+.ach-icon{font-size:1.5rem;min-width:32px;text-align:center;filter:grayscale(1);}
+.ach-row.unlocked .ach-icon{filter:none;}
+.ach-info{flex:1;}
+.ach-name{font-weight:700;font-size:.84rem;}
+.ach-row.unlocked .ach-name{color:var(–gold);}
+.ach-desc{font-size:.68rem;color:var(–dim);margin-top:1px;}
+.ach-reward{font-size:.66rem;color:var(–purple);margin-top:2px;}
+.ach-badge{font-size:.65rem;background:var(–gold);color:#000;padding:2px 8px;border-radius:10px;font-weight:700;white-space:nowrap;}
+.ach-locked-badge{font-size:.65rem;background:#2a2a40;color:var(–dim);padding:2px 8px;border-radius:10px;}
+#offline-modal{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.88);align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px;}
+#offline-modal.show{display:flex;}
+.offline-title{font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:2rem;color:var(–gold);animation:p-pop .4s ease-out;}
+.offline-sub{font-size:.95rem;color:var(–text);line-height:1.7;}
+.offline-close{padding:12px 36px;background:var(–gold);border:none;border-radius:10px;color:#000;font-family:‘Oswald’,‘Arial Black’,Impact,sans-serif;font-size:1.1rem;cursor:pointer;letter-spacing:1px;}
+#sound-toggle{position:fixed;bottom:14px;right:14px;z-index:200;background:var(–panel);border:1px solid #3a3a50;border-radius:50%;width:40px;height:40px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+#sound-toggle:hover{border-color:var(–gold);}
+@media(max-width:480px){.staff-grid{grid-template-columns:1fr;}}
+
+input, .bet-in {
+background-color: #1a1a2e !important;
+color: #e8e8f0 !important;
+border-color: #3a3a50 !important;
+}
+input::placeholder { color: #888899 !important; }
+/* ===== FALLBACK for local file (no CSS variable support issues) ===== */
+body { background-color: #0a0a0f; color: #e8e8f0; }
+header { background-color: #0a0a0f; border-bottom: 2px solid #e8a000; }
+.card { background-color: #13131f; border-color: #2a2a40; }
+.tab { color: #888899; }
+.tab.active { color: #f5c842 !important; border-bottom-color: #f5c842 !important; }
+.stat-badge, .upgrade-item, .biz-item, .stock-card, .p-info-box,
+.bet-in, .presets .pbtn, #portfolio-box, .level-bar-wrap,
+.staff-card, .ach-row, #bank-status-box, .lb-row, #log-box,
+#bank-log, #mult-display { background-color: #1a1a2e; }
+#total-money { color: #00e676 !important; }
+#prestige-banner { background-color: #100520; border-color: #ce93d8; }
+#event-ticker { background-color: #1a0a30; border-color: #ce93d8; }
+.prestige-title { color: #ce93d8; }
+.prestige-count { background: linear-gradient(135deg,#7b1fa2,#ce93d8); color: #fff; }
+.p-star { background-color: #1a1a2e; border-color: #333; }
+.reel { background-color: #1a1a2e; border-color: #3a3a50; }
+.r-choice { border-color: #3a3a50; color: #e8e8f0; }
+.r-choice.sel { border-color: #ce93d8; color: #ce93d8; }
+#plinko-canvas { border-color: #2a2a40; }
+.pbtn { background-color: #1a1a2e !important; color: #aaaaaa !important; border-color: #3a3a50 !important; }
+select { background-color: #1a1a2e !important; color: #e8e8f0 !important; }
+.r-choice { background-color: #1a1a2e !important; color: #e8e8f0 !important; }
+.risk-btn { background-color: #1a1a2e !important; color: #aaaaaa !important; }
+.p-overlay-cancel { color: #888899 !important; }
+.upgrade-cost { color: #f5c842 !important; }
+.biz-lv { color: #f5c842 !important; background-color: rgba(245,200,66,.15) !important; }
+.staff-rarity { font-weight: 700 !important; }
+.rarity-normal { color: #aaaaaa !important; }
+.rarity-rare { color: #40c4ff !important; }
+.rarity-epic { color: #ce93d8 !important; }
+.rarity-legendary { color: #f5c842 !important; }
+.rarity-mythic { color: #ff1744 !important; }
+.ach-row.unlocked { border-color: #f5c842 !important; }
+.ach-row.unlocked .ach-name { color: #f5c842 !important; }
+.ach-badge { background: #f5c842 !important; color: #000 !important; }
+.save-row .save-indicator { color: #888899; }
+
+</style>
+</head>
+<body style="background:#0a0a0f;color:#e8e8f0;">
+<div id="fc"></div>
+<div id="event-flash"></div>
+
+<div id="prestige-overlay">
+  <div class="p-overlay-title">✨ PRESTIGE!</div>
+  <div class="p-overlay-sub" id="p-overlay-sub"></div>
+  <div class="p-overlay-note">Money, upgrades & businesses reset · Stocks carry over · Multiplier is permanent</div>
+  <button class="p-overlay-confirm" onclick="confirmPrestige()">PRESTIGE NOW ✨</button>
+  <button class="p-overlay-cancel" onclick="closePrestigeOverlay()">Cancel</button>
+</div>
+
+<header style="background:#0a0a0f;border-bottom:2px solid #e8a000;">
+  <h1>💰 Road to Billions</h1>
+  <div id="total-money">$0</div>
+</header>
+
+<div class="tabs" style="background:#13131f;">
+  <div class="tab active" onclick="switchTab('clicker',this)">🖱️ Clicker</div>
+  <div class="tab" onclick="switchTab('stock',this)">📈 Stocks</div>
+  <div class="tab" onclick="switchTab('business',this)">🏢 Business</div>
+  <div class="tab" onclick="switchTab('casino',this)">🎰 Casino</div>
+  <div class="tab" onclick="switchTab('bank',this)">🏦 Bank</div>
+  <div class="tab" onclick="switchTab('staff',this)">👔 Staff</div>
+  <div class="tab" onclick="switchTab('achieve',this)">🏅 Achievements</div>
+  <div class="tab" onclick="switchTab('board',this)">🏆 Leaderboard</div>
+  <div class="tab" onclick="switchTab('log',this)">📋 Log</div>
+</div>
+
+<!-- CLICKER -->
+
+<div id="page-clicker" class="page active">
+  <div id="event-ticker"><span class="tick-label">📡 MARKET</span><span id="event-text">Markets are stable. Start clicking!</span></div>
+
+  <div id="prestige-banner">
+    <div class="prestige-header">
+      <div class="prestige-title">⚡ PRESTIGE SYSTEM</div>
+      <div class="prestige-count" id="p-count">0 / 30</div>
+    </div>
+    <div class="prestige-stars" id="p-stars"></div>
+    <div class="prestige-info">
+      <div class="p-info-box"><div class="p-label">Multiplier</div><div class="p-val" id="p-mult-now" style="color:var(--gold)">×1.0</div></div>
+      <div class="p-info-box"><div class="p-label">Next</div><div class="p-val" id="p-mult-next" style="color:var(--purple)">×1.5</div></div>
+      <div class="p-info-box"><div class="p-label">Goal</div><div class="p-val" id="p-goal" style="color:var(--blue)">$10K</div></div>
+      <div class="p-info-box"><div class="p-label">Bonus Mult</div><div class="p-val" id="p-event-mult" style="color:var(--green)">×1.0</div></div>
+    </div>
+    <div class="prestige-bar-wrap">
+      <div class="prestige-bar-labels"><span id="p-prog-now">$0</span><span id="p-prog-goal">$10K</span></div>
+      <div class="prestige-bar"><div class="prestige-fill" id="p-fill" style="width:0%"></div></div>
+    </div>
+    <button id="prestige-btn" class="not-ready" onclick="openPrestigeOverlay()">🔒 Reach $10K to unlock Prestige</button>
+  </div>
+
+  <div id="mult-display">
+    <div class="ml">Earnings Multiplier</div>
+    <div id="mult-val">×1.0</div>
+    <div class="mult-bar-wrap"><div class="mult-bar-fill" id="mult-bar" style="width:0%"></div></div>
+    <div style="font-size:.68rem;color:var(--dim)">MAX×16</div>
+  </div>
+
+  <div class="card">
+    <h2>💵 Click to Earn</h2>
+    <button id="clicker-btn" onclick="doClick(event)">💵<br><small style="font-size:.64rem;font-family:Inter">Tap to earn</small></button>
+    <div class="click-stats">
+      <div class="stat-badge"><span>Per Click</span><strong id="per-click-disp">$1</strong></div>
+      <div class="stat-badge"><span>Per Second</span><strong id="per-sec-disp">$0/s</strong></div>
+      <div class="stat-badge"><span>Total Clicks</span><strong id="total-clicks-disp">0</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⬆️ Upgrades</h2>
+    <div id="upgrade-list"></div>
+    <div class="level-section">
+      <h3>📊 Skill Levels</h3>
+      <div id="level-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STOCKS -->
+
+<div id="page-stock" class="page">
+  <div class="card">
+    <h2>📈 Stock Market <span style="font-size:.72rem;color:var(--dim);font-weight:400">(Survives Prestige)</span></h2>
+    <div style="font-size:.74rem;color:var(--dim);margin-bottom:10px;">⚡ Rare events: Crash (−50%) · Boom (+200%) · Surge (+100%) occur randomly!</div>
+    <div class="stock-grid" id="stock-grid"></div>
+    <div id="portfolio-box"><h3>Portfolio Value</h3><div id="portfolio-val">$0</div></div>
+  </div>
+</div>
+
+<!-- BUSINESS -->
+
+<div id="page-business" class="page">
+  <div class="card">
+    <h2>🏢 Business Empire</h2>
+    <div id="biz-list"></div>
+  </div>
+</div>
+
+<!-- CASINO -->
+
+<div id="page-casino" class="page">
+  <div class="card">
+    <div class="casino-h">🎰 Slot Machine</div>
+    <div class="bet-row">
+      <input class="bet-in" type="number" id="slot-bet" value="100" min="1" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;">
+      <div class="presets">
+        <button class="pbtn" onclick="setBet('slot',100)">$100</button>
+        <button class="pbtn" onclick="setBet('slot',10000)">$10K</button>
+        <button class="pbtn" onclick="setBet('slot','half')">Half</button>
+        <button class="pbtn" onclick="setBet('slot','all')">All In</button>
+      </div>
+    </div>
+    <div class="slot-wrap">
+      <div class="reel" id="r1">🎰</div>
+      <div class="reel" id="r2">🎰</div>
+      <div class="reel" id="r3">🎰</div>
+    </div>
+    <div style="text-align:center"><button class="gbtn purple" id="spin-btn" onclick="spinSlot()">SPIN!</button></div>
+  </div>
+
+  <div class="card">
+    <div class="casino-h">🎡 Roulette</div>
+    <canvas id="roulette-canvas" width="230" height="230"></canvas>
+    <div class="bet-row" style="justify-content:center">
+      <input class="bet-in" type="number" id="roulette-bet" value="100" min="1" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;">
+      <div class="presets">
+        <button class="pbtn" onclick="setBet('roulette',100)">$100</button>
+        <button class="pbtn" onclick="setBet('roulette',1000)">$1K</button>
+        <button class="pbtn" onclick="setBet('roulette','all')">All In</button>
+      </div>
+    </div>
+    <div class="r-choices">
+      <button class="r-choice sel" id="rc-red" onclick="selRoulette('red')">🔴 Red ×2</button>
+      <button class="r-choice" id="rc-black" onclick="selRoulette('black')">⚫ Black ×2</button>
+      <button class="r-choice" id="rc-number" onclick="selRoulette('number')">🔢 Number ×35</button>
+    </div>
+    <div style="text-align:center"><button class="gbtn purple" id="roulette-btn" onclick="spinRoulette()">SPIN!</button></div>
+  </div>
+
+  <div class="card">
+    <div class="casino-h">🎯 Plinko - Advanced</div>
+    <canvas id="plinko-canvas" width="340" height="420"></canvas>
+    <div class="plinko-controls">
+      <div class="plinko-risk">
+        <button class="risk-btn low active" onclick="setRisk('low',this)">LOW</button>
+        <button class="risk-btn med" onclick="setRisk('med',this)">MED</button>
+        <button class="risk-btn high" onclick="setRisk('high',this)">HIGH</button>
+        <button class="risk-btn insane" onclick="setRisk('insane',this)">INSANE</button>
+      </div>
+      <div class="multi-drop">
+        Balls:
+        <select id="ball-count" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:4px 8px;border-radius:6px;font-size:.74rem;"><option>1</option><option>3</option><option>5</option><option>10</option></select>
+      </div>
+    </div>
+    <div class="bet-row" style="justify-content:center;margin-top:8px">
+      <input class="bet-in" type="number" id="plinko-bet" value="100" min="10" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;">
+      <button class="gbtn gold" onclick="dropPlinko()" style="padding:8px 18px;font-size:.86rem;background:#f5c842;color:#000;">DROP!</button>
+    </div>
+  </div>
+</div>
+
+<!-- BANK -->
+
+<div id="page-bank" class="page">
+  <div class="card">
+    <h2>🏦 National Bank of Billions</h2>
+    <div id="bank-alert" style="display:none;background:rgba(255,23,68,.1);border:1px solid var(--red);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.78rem;color:var(--red);"></div>
+    <div style="font-size:.78rem;color:var(--dim);margin-bottom:12px;line-height:1.6;">
+      Borrow up to <strong style="color:var(--gold)">2× your current cash</strong>.<br>
+      Interest accrues at <strong style="color:var(--red)">5% per minute</strong>. The bank will auto-repay when you have enough - but at random intervals, so don't count on it!
+    </div>
+
+```
+<!-- Status bar -->
+<div id="bank-status-box" style="background:var(--panel2);border-radius:10px;padding:12px 14px;margin-bottom:12px;border:1px solid #2a2a40;">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div style="text-align:center;flex:1;min-width:80px;">
+      <div style="font-size:.68rem;color:var(--dim);margin-bottom:2px;">Your Cash</div>
+      <div id="bank-cash" style="font-family:'Oswald','Arial Black',Impact,sans-serif;font-size:1.1rem;color:var(--green);">$0</div>
+    </div>
+    <div style="text-align:center;flex:1;min-width:80px;">
+      <div style="font-size:.68rem;color:var(--dim);margin-bottom:2px;">Outstanding Debt</div>
+      <div id="bank-debt" style="font-family:'Oswald','Arial Black',Impact,sans-serif;font-size:1.1rem;color:var(--red);">$0</div>
+    </div>
+    <div style="text-align:center;flex:1;min-width:80px;">
+      <div style="font-size:.68rem;color:var(--dim);margin-bottom:2px;">Interest (5%/min)</div>
+      <div id="bank-interest" style="font-family:'Oswald','Arial Black',Impact,sans-serif;font-size:1.1rem;color:var(--gold);">$0</div>
+    </div>
+    <div style="text-align:center;flex:1;min-width:80px;">
+      <div style="font-size:.68rem;color:var(--dim);margin-bottom:2px;">Max Borrow</div>
+      <div id="bank-max" style="font-family:'Oswald','Arial Black',Impact,sans-serif;font-size:1.1rem;color:var(--purple);">$0</div>
+    </div>
+  </div>
+  <!-- Debt progress bar -->
+  <div style="margin-top:10px;">
+    <div style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--dim);margin-bottom:4px;">
+      <span>Debt vs Cash</span><span id="bank-ratio">0%</span>
+    </div>
+    <div style="height:8px;background:#1a1a2e;border-radius:4px;overflow:hidden;">
+      <div id="bank-debt-bar" style="height:100%;background:linear-gradient(90deg,var(--green),var(--red));border-radius:4px;width:0%;transition:width .4s;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Borrow controls -->
+<div id="bank-borrow-section">
+  <div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:var(--text);">💸 Take a Loan</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+    <input class="bet-in" type="number" id="loan-amount" placeholder="Amount..." min="1" style="width:150px;background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;">
+    <div class="presets">
+      <button class="pbtn" onclick="setLoanPreset(.5)">50%</button>
+      <button class="pbtn" onclick="setLoanPreset(1)">MAX</button>
+    </div>
+  </div>
+  <button class="gbtn green" id="borrow-btn" onclick="takeLoan()" style="width:100%;margin-bottom:8px;background:#00e676;color:#000;">💵 Borrow</button>
+</div>
+
+<!-- Manual repay -->
+<div style="font-weight:700;font-size:.84rem;margin-bottom:8px;color:var(--text);">💳 Manual Repayment</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+  <input class="bet-in" type="number" id="repay-amount" placeholder="Amount..." min="1" style="width:150px;background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;">
+  <div class="presets">
+    <button class="pbtn" onclick="setRepayPreset(.5)">50%</button>
+    <button class="pbtn" onclick="setRepayPreset(1)">Full</button>
+  </div>
+</div>
+<button class="gbtn red" id="repay-btn" onclick="manualRepay()" style="width:100%;background:#ff1744;color:#fff;">💳 Repay Now</button>
+
+<!-- Auto-repay log -->
+<div style="margin-top:14px;">
+  <div style="font-size:.78rem;color:var(--dim);margin-bottom:6px;">📋 Bank Activity</div>
+  <div id="bank-log" style="background:var(--panel2);border-radius:8px;padding:10px;height:110px;overflow-y:auto;font-size:.72rem;color:var(--dim);"></div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- STAFF -->
+
+<div id="page-staff" class="page">
+  <div class="card">
+    <h2>👔 Staff Roster</h2>
+    <div style="font-size:.76rem;color:var(--dim);margin-bottom:10px;">Hire staff to permanently boost earnings. Higher rarity = bigger impact. Staff survive Prestige!</div>
+    <div class="staff-grid" id="staff-grid"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+
+<div id="page-achieve" class="page">
+  <div class="card">
+    <h2>🏅 Achievements</h2>
+    <div style="font-size:.76rem;color:var(--dim);margin-bottom:10px;">Each achievement grants a permanent bonus!</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <div style="background:var(--panel2);border-radius:8px;padding:7px 12px;font-size:.78rem;">Unlocked: <strong id="ach-count" style="color:var(--gold)">0</strong></div>
+      <div style="background:var(--panel2);border-radius:8px;padding:7px 12px;font-size:.78rem;">Bonus Mult: <strong id="ach-mult" style="color:var(--green)">x1.00</strong></div>
+    </div>
+    <div class="ach-list" id="ach-list"></div>
+  </div>
+</div>
+
+<!-- OFFLINE MODAL -->
+
+<div id="offline-modal">
+  <div class="offline-title">💤 Welcome Back!</div>
+  <div class="offline-sub" id="offline-sub">You were away...</div>
+  <button class="offline-close" onclick="closeOfflineModal()">Collect!</button>
+</div>
+
+<!-- SOUND TOGGLE -->
+
+<button id="sound-toggle" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+
+<!-- LEADERBOARD -->
+
+<div id="page-board" class="page">
+  <div class="card">
+    <h2>🏆 Top 10 Players</h2>
+    <div class="save-row">
+      <input id="lb-name-input" type="text" placeholder="Your name..." maxlength="16" value="" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:7px 10px;border-radius:8px;font-size:.84rem;" style="background:#1a1a2e;color:#e8e8f0;border:1px solid #3a3a50;padding:8px 12px;border-radius:8px;font-size:.88rem;width:160px;">
+      <button class="gbtn green" onclick="saveGame()" style="padding:8px 18px;font-size:.84rem;background:#00e676;color:#000;">💾 Save</button>
+      <button class="gbtn red" onclick="resetGame()" style="padding:8px 18px;font-size:.84rem;background:#ff1744;color:#fff;">🗑 Reset</button>
+      <span class="save-indicator" id="save-indicator">Not saved yet</span>
+    </div>
+    <div id="leaderboard-list"></div>
+    <div style="font-size:.7rem;color:var(--dim);margin-top:8px;">Scores are shared across all players on this device. Save to appear on the board!</div>
+  </div>
+</div>
+
+<!-- LOG -->
+
+<div id="page-log" class="page">
+  <div class="card">
+    <h2>📋 Transaction History</h2>
+    <div id="log-box"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// PRESTIGE CONFIG
+// ============================================================
+const PRESTIGE_GOALS=[10000,100000,500000,2000000,5000000,10000000,30000000,80000000,200000000,500000000,1e9,3e9,8e9,2e10,5e10,1e11,3e11,8e11,2e12,5e12,1e13,3e13,8e13,2e14,5e14,1e15,3e15,8e15,2e16,5e16];
+const PRESTIGE_MULTS=[1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0];
+
+// ============================================================
+// GAME STATE
+// ============================================================
+let money=1000,totalClicks=0,perClick=1,perSec=0,prestigeCount=0,currentMult=1.0,eventMult=1.0,loanDebt=0;
+
+const UPGRADE_DEFS=[
+  {id:'u1',name:'Cut the Coffee',icon:'☕',desc:'Click +2',cost:50,type:'click',val:2},
+  {id:'u2',name:'Side Hustle',icon:'💼',desc:'+1/sec',cost:200,type:'sec',val:1},
+  {id:'u3',name:'Sell Old Stuff',icon:'📦',desc:'Click +10',cost:500,type:'click',val:10},
+  {id:'u4',name:'Index Fund',icon:'📊',desc:'+5/sec',cost:2000,type:'sec',val:5},
+  {id:'u5',name:'Reselling',icon:'🛒',desc:'Click +50',cost:5000,type:'click',val:50},
+  {id:'u6',name:'Real Estate',icon:'🏠',desc:'+30/sec',cost:20000,type:'sec',val:30},
+  {id:'u7',name:'Start a Company',icon:'🏛️',desc:'Click +200',cost:50000,type:'click',val:200},
+  {id:'u8',name:'AI Automation',icon:'🤖',desc:'+200/sec',cost:100000,type:'sec',val:200},
+  {id:'u9',name:'Crypto Mining',icon:'⛏️',desc:'+1000/sec',cost:500000,type:'sec',val:1000},
+  {id:'u10',name:'Hedge Fund',icon:'💹',desc:'Click +2000',cost:2000000,type:'click',val:2000},
+  {id:'u11',name:'Patent Portfolio',icon:'📜',desc:'+5000/sec',cost:10000000,type:'sec',val:5000},
+  {id:'u12',name:'Global Empire',icon:'🌍',desc:'Click +20000',cost:50000000,type:'click',val:20000},
+  {id:'u13',name:'Quantum Computing',icon:'⚛️',desc:'+50000/sec',cost:200000000,type:'sec',val:50000},
+  {id:'u14',name:'Space Mining',icon:'🚀',desc:'Click +500000',cost:1e9,type:'click',val:500000},
+  {id:'u15',name:'AGI Assistant',icon:'🧠',desc:'+1M/sec',cost:5e9,type:'sec',val:1000000},
+];
+
+// Skill levels (persistent bonus, survives prestige)
+const SKILL_DEFS=[
+  {id:'sk1',name:'Click Power',icon:'👆',desc:'Each level: Click ×1.2',base:1000,growth:3,maxLevel:20,level:0,type:'click_pct',val:0.2},
+  {id:'sk2',name:'Passive Income',icon:'💤',desc:'Each level: Passive ×1.2',base:5000,growth:3,maxLevel:20,level:0,type:'sec_pct',val:0.2},
+  {id:'sk3',name:'Lucky Streak',icon:'🍀',desc:'Each level: Casino wins ×1.1',base:10000,growth:4,maxLevel:10,level:0,type:'casino_pct',val:0.1},
+  {id:'sk4',name:'Market Insight',icon:'🔭',desc:'Each level: Stock gains ×1.15',base:20000,growth:3.5,maxLevel:15,level:0,type:'stock_pct',val:0.15},
+];
+let skills=SKILL_DEFS.map(s=>({...s}));
+
+function skillCost(sk){return Math.floor(sk.base*Math.pow(sk.growth,sk.level));}
+function casinoSkillMult(){return skills.find(s=>s.id==='sk3')?Math.pow(1+skills.find(s=>s.id==='sk3').val,skills.find(s=>s.id==='sk3').level):1;}
+function stockSkillMult(){return skills.find(s=>s.id==='sk4')?Math.pow(1+skills.find(s=>s.id==='sk4').val,skills.find(s=>s.id==='sk4').level):1;}
+
+let upgrades=UPGRADE_DEFS.map(u=>({...u,bought:false}));
+
+const STOCKS=[
+  {id:'s1',name:'AI Corp',price:1000,owned:0,hist:[1000],event:null,eventTimer:0},
+  {id:'s2',name:'Real Estate HD',price:5000,owned:0,hist:[5000],event:null,eventTimer:0},
+  {id:'s3',name:'Crypto Exchange',price:500,owned:0,hist:[500],event:null,eventTimer:0},
+  {id:'s4',name:'Game Studios',price:2000,owned:0,hist:[2000],event:null,eventTimer:0},
+  {id:'s5',name:'Green Energy',price:3000,owned:0,hist:[3000],event:null,eventTimer:0},
+  {id:'s6',name:'BioTech Inc',price:8000,owned:0,hist:[8000],event:null,eventTimer:0},
+];
+
+const BUSINESSES=[
+  {id:'b1',name:'Food Truck',icon:'🚚',cost:500,income:50,timer:5,level:0,lastCollect:0},
+  {id:'b2',name:'Coffee Shop',icon:'☕',cost:3000,income:300,timer:10,level:0,lastCollect:0},
+  {id:'b3',name:'Online Store',icon:'🛍️',cost:10000,income:1000,timer:20,level:0,lastCollect:0},
+  {id:'b4',name:'Tech Startup',icon:'💻',cost:50000,income:5000,timer:30,level:0,lastCollect:0},
+  {id:'b5',name:'Restaurant Chain',icon:'🍔',cost:200000,income:25000,timer:40,level:0,lastCollect:0},
+  {id:'b6',name:'Private Equity',icon:'💼',cost:1000000,income:150000,timer:60,level:0,lastCollect:0},
+  {id:'b7',name:'Media Company',icon:'📺',cost:5000000,income:800000,timer:90,level:0,lastCollect:0},
+  {id:'b8',name:'Bank',icon:'🏦',cost:20000000,income:5000000,timer:120,level:0,lastCollect:0},
+  {id:'b9',name:'Space Agency',icon:'🚀',cost:100000000,income:30000000,timer:180,level:0,lastCollect:0},
+  {id:'b10',name:'AI Megacorp',icon:'🧠',cost:1e9,income:200000000,timer:240,level:0,lastCollect:0},
+];
+
+let rouletteAngle=0,rouletteSpinning=false,rouletteChoice='red';
+let plinkoRisk='low';
+
+// ============================================================
+// FORMAT (extended)
+// ============================================================
+function fmt(n){
+  n=Math.floor(n);
+  if(n>=1e18)return'$'+(n/1e18).toFixed(2)+'Qi';
+  if(n>=1e15)return'$'+(n/1e15).toFixed(2)+'Qa';
+  if(n>=1e12)return'$'+(n/1e12).toFixed(2)+'T';
+  if(n>=1e9)return'$'+(n/1e9).toFixed(2)+'B';
+  if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M';
+  if(n>=1e3)return'$'+(n/1e3).toFixed(1)+'K';
+  return'$'+n.toLocaleString();
+}
+
+// ============================================================
+// CORE
+// ============================================================
+function addMoney(v,x,y){
+  money+=v;if(money<0)money=0;
+  if(v>0)totalEarned+=v;
+  updateDisplay();
+  if(x!==undefined&&v!==0)spawnFloat((v>0?'+':'')+fmt(v),x,y,v>0?'#00e676':'#ff1744');
+  updatePrestigeBanner();
+}
+
+function updateDisplay(){
+  const el=document.getElementById('total-money');
+  el.textContent=fmt(money);
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  setTimeout(()=>el.classList.remove('pop'),150);
+}
+
+function spawnFloat(text,x,y,color='#f5c842'){
+  const el=document.createElement('div');el.className='ft';el.textContent=text;
+  el.style.cssText=`left:${x-30}px;top:${y-20}px;color:${color}`;
+  document.getElementById('fc').appendChild(el);
+  setTimeout(()=>el.remove(),1400);
+}
+
+function showEventFlash(msg,color,bg){
+  const f=document.getElementById('event-flash');
+  f.textContent=msg;f.style.background=bg;f.style.color=color;f.style.border='2px solid '+color;
+  f.classList.remove('show');void f.offsetWidth;f.classList.add('show');
+  setTimeout(()=>f.classList.remove('show'),4000);
+}
+
+function addLog(msg,type=''){
+  const box=document.getElementById('log-box');
+  const p=document.createElement('p');p.className=type;
+  p.textContent=`[${new Date().toLocaleTimeString('en')}] ${msg}`;
+  box.prepend(p);
+  while(box.children.length>300)box.lastChild.remove();
+}
+
+function setBet(type,val){
+  const el=document.getElementById(type+'-bet');
+  if(val==='all')el.value=Math.max(1,Math.floor(money));
+  else if(val==='half')el.value=Math.max(1,Math.floor(money/2));
+  else el.value=val;
+}
+
+function switchTab(name,tabEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  tabEl.classList.add('active');
+  if(name==='board')renderLeaderboard();
+  if(name==='staff')renderStaff();
+  if(name==='achieve'){renderAchievements();checkAchievements();}
+}
+
+// ============================================================
+// RANDOM EVENTS
+// ============================================================
+const GLOBAL_EVENTS=[
+  {name:'🌟 Triple Earnings!', desc:'All income ×3 for 30s!',  duration:30, mult:3,  chance:.0025, color:'#f5c842', bg:'rgba(245,200,66,.15)'},
+  {name:'⚡ Penta Mode!',      desc:'All income ×5 for 15s!',  duration:15, mult:5,  chance:.001,  color:'#ff9800', bg:'rgba(255,152,0,.15)'},
+  {name:'💨 Double Time!',     desc:'All income ×2 for 45s!',  duration:45, mult:2,  chance:.005,  color:'#00e676', bg:'rgba(0,230,118,.1)'},
+  {name:'🌙 Quiet Period',     desc:'Income ×0.5 for 20s',     duration:20, mult:.5, chance:.004,  color:'#888',    bg:'rgba(100,100,100,.1)'},
+];
+let eventMult_timer=0;
+
+function triggerGlobalEvent(ev){
+  eventMult=ev.mult;eventMult_timer=ev.duration;
+  document.getElementById('event-text').textContent=ev.name+' - '+ev.desc;
+  document.getElementById('p-event-mult').textContent='×'+ev.mult.toFixed(1);
+  showEventFlash(ev.name+' '+ev.desc,ev.color,ev.bg);
+  addLog('[EVENT] '+ev.name+' - '+ev.desc,'event');
+}
+
+setInterval(()=>{
+  if(eventMult_timer>0){
+    eventMult_timer--;
+    if(eventMult_timer===0){
+      eventMult=1.0;
+      document.getElementById('event-text').textContent='Markets stabilized.';
+      document.getElementById('p-event-mult').textContent='×1.0';
+    }
+  }
+  // Roll each event independently by its own chance
+  if(eventMult_timer===0){
+    for(const ev of GLOBAL_EVENTS){
+      if(Math.random()<ev.chance){triggerGlobalEvent(ev);break;}
+    }
+  }
+},1000);
+
+// ============================================================
+// PRESTIGE
+// ============================================================
+function updatePrestigeBanner(){
+  const maxed=prestigeCount>=30;
+  const goal=PRESTIGE_GOALS[prestigeCount]||PRESTIGE_GOALS[29];
+  const pct=Math.min(100,(money/goal)*100);
+  const nextMult=PRESTIGE_MULTS[Math.min(prestigeCount+1,30)];
+  document.getElementById('p-count').textContent=prestigeCount+' / 30';
+  document.getElementById('p-mult-now').textContent='×'+currentMult.toFixed(1);
+  document.getElementById('p-mult-next').textContent=maxed?'MAX':'×'+nextMult.toFixed(1);
+  document.getElementById('p-goal').textContent=maxed?'MAX!':fmt(goal);
+  document.getElementById('p-prog-now').textContent=fmt(money);
+  document.getElementById('p-prog-goal').textContent=maxed?'COMPLETE':fmt(goal);
+  document.getElementById('p-fill').style.width=(maxed?100:pct)+'%';
+  const stars=document.getElementById('p-stars');stars.innerHTML='';
+  for(let i=0;i<30;i++){
+    const s=document.createElement('div');const isDone=i<prestigeCount,isNext=i===prestigeCount&&!maxed;
+    s.className='p-star'+(isDone?' done':'')+(isNext?' next':'');
+    s.textContent=isDone?'⭐':isNext?'🔓':'🔒';stars.appendChild(s);
+  }
+  const btn=document.getElementById('prestige-btn');
+  if(maxed){btn.className='not-ready';btn.textContent='🏆 Max Prestige Achieved!';}
+  else if(money>=goal){btn.className='ready';btn.textContent=`✨ PRESTIGE! → Multiplier ×${nextMult.toFixed(1)}`;}
+  else{btn.className='not-ready';btn.textContent=`🔒 Reach ${fmt(goal)} to unlock Prestige`;}
+  const maxM=16.0;
+  document.getElementById('mult-val').textContent='×'+currentMult.toFixed(1);
+  document.getElementById('mult-bar').style.width=((currentMult-1)/(maxM-1)*100)+'%';
+}
+
+function openPrestigeOverlay(){
+  const goal=PRESTIGE_GOALS[prestigeCount];
+  if(money<goal||prestigeCount>=30)return;
+  const nm=PRESTIGE_MULTS[prestigeCount+1];
+  document.getElementById('p-overlay-sub').innerHTML=`Prestige #${prestigeCount+1}<br>Multiplier permanently becomes <span style="color:var(--gold);font-size:1.2em">×${nm.toFixed(1)}</span>!`;
+  document.getElementById('prestige-overlay').classList.add('show');
+}
+function closePrestigeOverlay(){document.getElementById('prestige-overlay').classList.remove('show');}
+
+function confirmPrestige(){
+  const goal=PRESTIGE_GOALS[prestigeCount];
+  if(money<goal||prestigeCount>=30)return;
+  prestigeCount++;currentMult=PRESTIGE_MULTS[prestigeCount];
+  money=0;perClick=1;perSec=0;totalClicks=0;
+  upgrades=UPGRADE_DEFS.map(u=>({...u,bought:false}));
+  BUSINESSES.forEach(b=>{b.level=0;b.lastCollect=0;});
+  closePrestigeOverlay();updateDisplay();updatePrestigeBanner();renderUpgrades();renderSkills();renderBusinesses();
+  document.getElementById('per-click-disp').textContent=fmt(Math.floor(perClick*currentMult));
+  document.getElementById('per-sec-disp').textContent='$0/s';
+  document.getElementById('total-clicks-disp').textContent='0';
+  sfxPrestige();addLog(`[PRESTIGE #${prestigeCount}] Multiplier ×${currentMult.toFixed(1)} - new chapter!`,'prestige');
+  for(let i=0;i<22;i++)setTimeout(()=>spawnFloat(['⭐','✨','💫','🌟'][Math.floor(Math.random()*4)],30+Math.random()*(window.innerWidth-60),50+Math.random()*(window.innerHeight*.6),'#ce93d8'),i*60);
+}
+
+// ============================================================
+// CLICKER
+// ============================================================
+
+// Overrides with staff + achievement bonuses
+function effectiveClick(){
+  let c = perClick;
+  // skill bonus
+  skills.filter(s=>s.type==='click_pct').forEach(s=>{ c *= Math.pow(1+s.val, s.level); });
+  // staff bonus
+  c *= staffClickMult();
+  // ach bonus
+  c *= achMultBonus;
+  return Math.max(1, Math.floor(c * currentMult * eventMult));
+}
+function effectiveSec(){
+  let s = perSec;
+  skills.filter(sk=>sk.type==='sec_pct').forEach(sk=>{ s *= Math.pow(1+sk.val, sk.level); });
+  s *= staffIncomeMult();
+  s *= achMultBonus;
+  return Math.max(0, Math.floor(s * currentMult * eventMult));
+}
+// Combined casino mult (skill + staff + ach)
+function totalCasinoMult(){
+  return casinoSkillMult() * staffCasinoMult();
+}
+// Combined stock mult
+function totalStockMult(){
+  return stockSkillMult() * staffStockMult();
+}
+
+
+function doClick(e){
+  totalClicks++;const gain=effectiveClick();
+  totalEarned+=gain;
+  addMoney(gain,e.clientX,e.clientY);
+  sfxClick();
+  document.getElementById('total-clicks-disp').textContent=totalClicks.toLocaleString();
+  checkAchievements();
+}
+
+function renderUpgrades(){
+  const list=document.getElementById('upgrade-list');list.innerHTML='';let shown=0;
+  upgrades.forEach(u=>{
+    if(u.bought)return;shown++;
+    const div=document.createElement('div');
+    div.className='upgrade-item'+(money<u.cost?' disabled':'');
+    div.innerHTML=`<div class="upgrade-icon">${u.icon}</div><div class="upgrade-info"><div class="name">${u.name}</div><div class="desc">${u.desc}</div></div><div class="upgrade-cost">${fmt(u.cost)}</div>`;
+    div.onclick=()=>{
+      if(money<u.cost)return;money-=u.cost;u.bought=true;
+      if(u.type==='click')perClick+=u.val;else perSec+=u.val;
+      document.getElementById('per-click-disp').textContent=fmt(effectiveClick());
+      document.getElementById('per-sec-disp').textContent=fmt(effectiveSec())+'/s';
+      addLog(`[Upgrade] ${u.name} purchased!`,'info');
+      updateDisplay();updatePrestigeBanner();renderUpgrades();
+    };
+    list.appendChild(div);
+  });
+  if(shown===0)list.innerHTML='<div style="color:var(--dim);font-size:.78rem;text-align:center;padding:12px">All upgrades purchased! Unlock Skill Levels below ✨</div>';
+}
+
+function renderSkills(){
+  const list=document.getElementById('level-list');list.innerHTML='';
+  skills.forEach(sk=>{
+    const cost=skillCost(sk);const maxed=sk.level>=sk.maxLevel;
+    const pct=maxed?100:(sk.level/sk.maxLevel*100);
+    const div=document.createElement('div');div.className='level-bar-wrap';
+    div.innerHTML=`<div class="level-bar-label"><span class="lname">${sk.icon} ${sk.name} <span style="color:var(--dim);font-weight:400">Lv.${sk.level}/${sk.maxLevel}</span></span><span class="lval">${maxed?'MAX':fmt(cost)}</span></div><div class="lbar"><div class="lbar-fill" style="width:${pct}%;background:${maxed?'var(--gold)':'var(--blue)'}"></div></div><div style="font-size:.67rem;color:var(--dim);margin-top:3px">${sk.desc}</div><button class="lup-btn" ${maxed||money<cost?'disabled':''} onclick="levelUpSkill('${sk.id}')">${maxed?'MAXED':'Level Up'}</button>`;
+    list.appendChild(div);
+  });
+}
+
+function levelUpSkill(id){
+  const sk=skills.find(s=>s.id===id);if(!sk||sk.level>=sk.maxLevel)return;
+  const cost=skillCost(sk);if(money<cost){addLog('Not enough funds!','lose');return;}
+  money-=cost;sk.level++;
+  addLog(`[Skill] ${sk.name} → Lv.${sk.level}!`,'info');
+  updateDisplay();updatePrestigeBanner();renderSkills();
+}
+
+setInterval(()=>{
+  const gain=effectiveSec();
+  if(gain>0)addMoney(gain);
+  renderUpgrades();
+  document.getElementById('per-click-disp').textContent=fmt(effectiveClick());
+  document.getElementById('per-sec-disp').textContent=fmt(effectiveSec())+'/s';
+  checkAchievements();
+},1000);
+
+// ============================================================
+// STOCKS + RARE EVENTS
+// ============================================================
+// chance = per-stock per 3s tick  → 0.2%=0.002, 0.5%=0.005, 0.3%=0.003
+const STOCK_EVENTS=[
+  {type:'crash', label:'💥 CRASH −50%',  chance:.002, change:-.50, duration:4},
+  {type:'dip',   label:'📉 DIP −25%',    chance:.005, change:-.25, duration:4},
+  {type:'boom',  label:'🚀 BOOM +200%',  chance:.003, change:2.00, duration:4},
+  {type:'surge', label:'📈 SURGE +100%', chance:.005, change:1.00, duration:4},
+];
+
+function renderStocks(){
+  const grid=document.getElementById('stock-grid');grid.innerHTML='';let portVal=0;
+  STOCKS.forEach(s=>{
+    portVal+=s.price*s.owned;
+    const prev=s.hist.length>1?s.hist[s.hist.length-2]:s.price;
+    const chg=((s.price-prev)/prev*100).toFixed(1);const up=s.price>=prev;
+    const div=document.createElement('div');div.className='stock-card'+(s.event?' '+s.event.type:'');
+    let badge='';
+    if(s.event)badge=`<div class="stock-event-badge ${s.event.type}">${s.event.label} (${s.eventTimer}s)</div>`;
+    div.innerHTML=`${badge}<div class="stock-name">${s.name}</div><div class="stock-price" style="color:${up?'var(--green)':'var(--red)'}">${fmt(s.price)}</div><div class="stock-change ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(chg)}%</div><div class="stock-owned">Held: ${s.owned} (${fmt(s.price*s.owned)})</div><div class="stock-actions"><button class="sbtn buy" onclick="buySell('${s.id}','buy')">Buy</button><button class="sbtn sell" onclick="buySell('${s.id}','sell')">Sell</button></div>`;
+    grid.appendChild(div);
+  });
+  document.getElementById('portfolio-val').textContent=fmt(portVal);
+}
+
+function buySell(id,action){
+  const s=STOCKS.find(x=>x.id===id);
+  if(action==='buy'){
+    if(money<s.price){addLog('Not enough funds!','lose');return;}
+    money-=s.price;s.owned++;addLog(`[Stocks] Bought ${s.name} @ ${fmt(s.price)}`,'info');
+  }else{
+    if(s.owned<=0){addLog('No shares!','lose');return;}
+    const gain=Math.floor(s.price*totalStockMult());
+    money+=gain;s.owned--;addLog(`[Stocks] Sold ${s.name} @ ${fmt(gain)}`,'win');
+  }
+  updateDisplay();updatePrestigeBanner();renderStocks();
+}
+
+// Stock price update + rare event ticker
+setInterval(()=>{
+  STOCKS.forEach(s=>{
+    // Check for rare event trigger
+    STOCK_EVENTS.forEach(ev=>{
+      if(!s.event&&Math.random()<ev.chance){
+        s.event={...ev};s.eventTimer=ev.duration;
+        const priceDelta=Math.floor(s.price*ev.change);
+        s.price=Math.max(10,s.price+priceDelta);
+        showEventFlash(`${ev.label}: ${s.name} ${ev.change>0?'+':''}${(ev.change*100).toFixed(0)}%!`,
+          ev.change>0?'#00e676':'#ff1744',ev.change>0?'rgba(0,230,118,.1)':'rgba(255,23,68,.1)');
+        addLog(`[MARKET EVENT] ${s.name} - ${ev.label} (${ev.change>0?'+':''}${(ev.change*100).toFixed(0)}%)`,'event');
+      }
+    });
+    if(s.event){s.eventTimer--;if(s.eventTimer<=0)s.event=null;}
+    // Normal fluctuation
+    const volatility=s.event?0.03:0.07;
+    const chg=1+(Math.random()-.47)*volatility;
+    s.price=Math.max(10,Math.round(s.price*chg));
+    s.hist.push(s.price);if(s.hist.length>30)s.hist.shift();
+  });
+  renderStocks();
+},3000);
+
+// ============================================================
+// BUSINESS
+// ============================================================
+function renderBusinesses(){
+  const list=document.getElementById('biz-list');list.innerHTML='';
+  BUSINESSES.forEach(b=>{
+    const now=Date.now()/1000;
+    const progress=b.level>0?Math.min(1,(now-b.lastCollect)/b.timer):0;
+    const ready=b.level>0&&progress>=1;
+    const div=document.createElement('div');div.className='biz-item';
+    if(b.level===0){
+      div.innerHTML=`<div class="biz-header"><span class="biz-name">${b.icon} ${b.name}</span></div><div class="biz-income">Investment: ${fmt(b.cost)}</div><button class="abtn open" onclick="buyBiz('${b.id}')">Open</button>`;
+    }else{
+      const income=Math.floor(b.income*b.level*currentMult*eventMult);
+      const upgCost=b.cost*b.level*2;
+      const remaining=ready?0:Math.ceil(b.timer-(Date.now()/1000-b.lastCollect));
+      div.innerHTML=`<div class="biz-header"><span class="biz-name">${b.icon} ${b.name}</span><span class="biz-lv">Lv.${b.level}</span></div><div class="biz-income">Revenue: ${fmt(income)} / ${b.timer}s &nbsp;<span style="color:#40c4ff;font-size:.7rem;">⚙️ Auto-collect</span></div><div class="prog-bar"><div class="prog-fill" style="width:${progress*100}%;background:${ready?'#00e676':'linear-gradient(90deg,#00e676,#40c4ff)'}"></div></div><div class="biz-actions"><span style="font-size:.74rem;color:${ready?'#00e676':'#888899'};padding:5px 0;">${ready?'✅ Collecting now...':'⏳ '+remaining+'s until collect'}</span><button class="abtn upgrade" onclick="upgradeBiz('${b.id}')" style="background:#f5c842 !important;color:#000 !important;border:none;padding:5px 11px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.74px;">Upgrade ${fmt(upgCost)}</button></div>`;
+    }
+    list.appendChild(div);
+  });
+}
+function buyBiz(id){const b=BUSINESSES.find(x=>x.id===id);if(money<b.cost){addLog('Not enough funds!','lose');return;}money-=b.cost;b.level=1;b.lastCollect=Date.now()/1000;addLog(`[Business] ${b.name} opened!`,'info');updateDisplay();updatePrestigeBanner();}
+function collectBiz(id){const b=BUSINESSES.find(x=>x.id===id);if(Date.now()/1000-b.lastCollect<b.timer)return;const gain=Math.floor(b.income*b.level*currentMult*eventMult);addMoney(gain);b.lastCollect=Date.now()/1000;addLog(`[Business] Collected ${fmt(gain)} from ${b.name}!`,'win');}
+function upgradeBiz(id){const b=BUSINESSES.find(x=>x.id===id);const cost=b.cost*b.level*2;if(money<cost){addLog('Not enough funds!','lose');return;}money-=cost;b.level++;addLog(`[Business] ${b.name} → Lv.${b.level}!`,'info');updateDisplay();updatePrestigeBanner();}
+setInterval(()=>{
+  // Auto-collect all ready businesses
+  BUSINESSES.forEach(b=>{
+    if(b.level>0){
+      const now=Date.now()/1000;
+      if(now-b.lastCollect>=b.timer){
+        const gain=Math.floor(b.income*b.level*currentMult*eventMult);
+        addMoney(gain);
+        b.lastCollect=now;
+        addLog(`[Business] Auto-collected ${fmt(gain)} from ${b.name}!`,'win');
+        checkAchievements();
+      }
+    }
+  });
+  renderBusinesses();
+},500);
+
+// ============================================================
+// CASINO - SLOTS
+// ============================================================
+const SYMS=['💎','🍋','🍒','⭐','🎰','💰','🔔','🍀'];
+const SMUL={'💎':50,'🍋':3,'🍒':2,'⭐':5,'🎰':10,'💰':15,'🔔':4,'🍀':7};
+function spinSlot(){
+  const bet=Math.max(1,parseInt(document.getElementById('slot-bet').value)||100);
+  if(money<bet){addLog('Not enough funds!','lose');return;}
+  money-=bet;updateDisplay();updatePrestigeBanner();
+  const btn=document.getElementById('spin-btn');btn.disabled=true;
+  const reels=['r1','r2','r3'].map(id=>document.getElementById(id));
+  reels.forEach(r=>r.classList.add('spinning'));
+  let ticks=0;
+  const iv=setInterval(()=>{
+    reels.forEach(r=>r.textContent=SYMS[Math.floor(Math.random()*SYMS.length)]);
+    if(++ticks>16){
+      clearInterval(iv);reels.forEach(r=>r.classList.remove('spinning'));
+      const res=reels.map(r=>r.textContent);let win=0;
+      if(res[0]===res[1]&&res[1]===res[2]){win=Math.floor(bet*SMUL[res[0]]*casinoSkillMult());addLog(`[Slots] JACKPOT! ${res.join('')} +${fmt(win)}`,'win');}
+      else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){win=Math.floor(bet*1.5*totalCasinoMult());addLog(`[Slots] Pair! +${fmt(win)}`,'win');}
+      else{sfxLose();addLog(`[Slots] Miss! -${fmt(bet)}`,'lose');}
+      if(win>0)addMoney(win);btn.disabled=false;
+    }
+  },80);
+}
+
+// ============================================================
+// CASINO - ROULETTE
+// ============================================================
+const RC=document.getElementById('roulette-canvas'),RCX=RC.getContext('2d');
+const R_COLS=['#e53935','#212121','#e53935','#212121','#e53935','#212121','#e53935','#212121','#e53935','#212121','#e53935','#212121','#e53935','#212121','#e53935','#212121','#388e3c'];
+const R_LABS=['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','0'];
+function drawRoulette(angle){
+  const cx=RC.width/2,cy=RC.height/2,r=cx-8;
+  RCX.clearRect(0,0,RC.width,RC.height);
+  const n=R_LABS.length,step=Math.PI*2/n;
+  for(let i=0;i<n;i++){
+    const a=angle+i*step;
+    RCX.beginPath();RCX.moveTo(cx,cy);RCX.arc(cx,cy,r,a,a+step);RCX.closePath();
+    RCX.fillStyle=R_COLS[i];RCX.fill();RCX.strokeStyle='#222';RCX.lineWidth=1;RCX.stroke();
+    RCX.save();RCX.translate(cx,cy);RCX.rotate(a+step/2);
+    RCX.fillStyle='#fff';RCX.font='bold 10px Oswald';RCX.fillText(R_LABS[i],r*.65,4);RCX.restore();
+  }
+  RCX.beginPath();RCX.arc(cx,cy,13,0,Math.PI*2);RCX.fillStyle='#f5c842';RCX.fill();
+  RCX.beginPath();RCX.moveTo(cx,2);RCX.lineTo(cx-7,17);RCX.lineTo(cx+7,17);RCX.closePath();RCX.fillStyle='#f5c842';RCX.fill();
+}
+drawRoulette(0);
+function selRoulette(type){rouletteChoice=type;['red','black','number'].forEach(t=>document.getElementById('rc-'+t).classList.toggle('sel',t===type));}
+function spinRoulette(){
+  if(rouletteSpinning)return;
+  const bet=Math.max(1,parseInt(document.getElementById('roulette-bet').value)||100);
+  if(money<bet){addLog('Not enough funds!','lose');return;}
+  money-=bet;updateDisplay();updatePrestigeBanner();
+  rouletteSpinning=true;document.getElementById('roulette-btn').disabled=true;
+  const total=Math.PI*2*(8+Math.random()*6);let turned=0;
+  const iv=setInterval(()=>{
+    const speed=Math.max(.008,.25*(1-turned/total));
+    rouletteAngle+=speed;turned+=speed;drawRoulette(rouletteAngle);
+    if(turned>=total){
+      clearInterval(iv);
+      const n=R_LABS.length,step=Math.PI*2/n;
+      const ptr=((-rouletteAngle%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);
+      const idx=Math.floor(ptr/step)%n;const col=R_COLS[idx];
+      let win=0;
+      if(rouletteChoice==='red'&&col==='#e53935')win=Math.floor(bet*2*totalCasinoMult());
+      if(rouletteChoice==='black'&&col==='#212121')win=Math.floor(bet*2*totalCasinoMult());
+      if(rouletteChoice==='number')win=Math.floor(bet*35*totalCasinoMult());
+      casinoSpins++;checkAchievements();
+      if(win>0){addMoney(win);sfxWin();addLog(`[Roulette] ${R_LABS[idx]}! Win +${fmt(win)}`,'win');}
+      else{sfxLose();addLog(`[Roulette] ${R_LABS[idx]} - Lost -${fmt(bet)}`,'lose');}
+      rouletteSpinning=false;document.getElementById('roulette-btn').disabled=false;
+    }
+  },16);
+}
+
+// ============================================================
+// PLINKO - HARD MODE (16 rows, biased physics, 4 risks)
+// ============================================================
+const PLC=document.getElementById('plinko-canvas'),PLX=PLC.getContext('2d');
+const PLW=PLC.width,PLH=PLC.height;
+const PLINKO_ROWS=16;
+
+const RISK_CONFIGS={
+  // low: edges pay 0.3x, mild center bonus
+  low:{  mults:[0.3,0.5,1,1.5,2,1.5,1,0.5,0.3], colors:['#ff1744','#ff5722','#ff9800','#f5c842','#00e676','#f5c842','#ff9800','#ff5722','#ff1744']},
+  // med: lots of 0.2x, center 8x
+  med:{  mults:[0.2,0.3,0.5,1,8,1,0.5,0.3,0.2],  colors:['#ff1744','#ff1744','#ff5722','#ff9800','#40c4ff','#ff9800','#ff5722','#ff1744','#ff1744']},
+  // high: mostly 0x/0.1x, center 25x - very hard
+  high:{ mults:[0,0.1,0.2,0.5,25,0.5,0.2,0.1,0], colors:['#1a1a2e','#ff1744','#ff1744','#ff5722','#f5c842','#ff5722','#ff1744','#ff1744','#1a1a2e']},
+  // insane: 0x dominates, jackpot 200x center only
+  insane:{mults:[0,0,0.1,0.2,200,0.2,0.1,0,0],    colors:['#0a0a0f','#0a0a0f','#ff1744','#ff1744','#ce93d8','#ff1744','#ff1744','#0a0a0f','#0a0a0f']},
+};
+
+// Build pins for 16 rows - tighter spacing
+const PL_PINS=[];
+for(let row=0;row<PLINKO_ROWS;row++){
+  const cols=row+2, spacingX=PLW/(cols+1);
+  for(let c=0;c<cols;c++){
+    PL_PINS.push({x:spacingX*(c+1), y:34+row*(PLH-90)/PLINKO_ROWS});
+  }
+}
+
+function getPlinkoPockets(){
+  const cfg=RISK_CONFIGS[plinkoRisk],n=cfg.mults.length,w=PLW/n;
+  return cfg.mults.map((m,i)=>({x:i*w,w,mult:m,color:cfg.colors[i],label:m===0?'×0':'×'+m}));
+}
+
+function setRisk(mode,btn){
+  plinkoRisk=mode;
+  document.querySelectorAll('.risk-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');drawPlinkoStatic();
+}
+
+function drawPlinkoStatic(balls){
+  PLX.fillStyle='#0a0a0f';PLX.fillRect(0,0,PLW,PLH);
+  PL_PINS.forEach(p=>{
+    PLX.beginPath();PLX.arc(p.x,p.y,3.5,0,Math.PI*2);
+    PLX.fillStyle='#445';PLX.fill();
+    PLX.beginPath();PLX.arc(p.x,p.y,1.5,0,Math.PI*2);
+    PLX.fillStyle='#889';PLX.fill();
+  });
+  const pockets=getPlinkoPockets();
+  pockets.forEach(p=>{
+    PLX.fillStyle=p.color+(p.mult===0?'11':'33');
+    PLX.fillRect(p.x,PLH-42,p.w,38);
+    PLX.strokeStyle=p.mult===0?'#333':p.color;
+    PLX.lineWidth=1;PLX.strokeRect(p.x,PLH-42,p.w,38);
+    PLX.fillStyle=p.mult===0?'#444':p.color;
+    PLX.font='bold 8px Oswald';PLX.textAlign='center';
+    PLX.fillText(p.label,p.x+p.w/2,PLH-16);PLX.textAlign='left';
+  });
+  if(balls){
+    balls.forEach(b=>{
+      if(b.done)return;
+      PLX.beginPath();PLX.arc(b.x,b.y,6,0,Math.PI*2);
+      PLX.fillStyle=b.color;PLX.fill();
+      PLX.strokeStyle='rgba(255,255,255,.25)';PLX.lineWidth=1.5;PLX.stroke();
+    });
+  }
+}
+drawPlinkoStatic();
+
+let activeBalls=[],plinkoAnimFrame=null;
+
+function dropPlinko(){
+  const bet=Math.max(10,parseInt(document.getElementById('plinko-bet').value)||100);
+  const count=parseInt(document.getElementById('ball-count').value)||1;
+  const totalBet=bet*count;
+  if(money<totalBet){addLog('Not enough funds!','lose');return;}
+  money-=totalBet;updateDisplay();updatePrestigeBanner();
+
+  const cols=['#f5c842','#40c4ff','#ce93d8','#00e676','#ff9800','#ff1744','#fff','#e040fb','#80cbc4','#ffcc02'];
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      // Random starting X - biased to edges in hard modes
+      let startX;
+      if(plinkoRisk==='insane'){
+        // Mostly lands near edges → harder to hit center
+        const bias=Math.random()<.6?Math.random()*.3:Math.random();
+        startX=PLW*bias;
+      } else {
+        startX=PLW/2+(Math.random()-.5)*PLW*.55;
+      }
+      activeBalls.push({
+        x:Math.max(10,Math.min(PLW-10,startX)),y:8,
+        vx:(Math.random()-.5)*(plinkoRisk==='insane'?3:1.8),
+        vy:1.8,
+        bet,color:cols[i%cols.length],done:false,id:Date.now()+i,
+        // physics roughness per mode
+        rough:plinkoRisk==='insane'?1.2:plinkoRisk==='high'?0.9:plinkoRisk==='med'?0.6:0.4,
+      });
+    },i*220);
+  }
+  if(!plinkoAnimFrame)plinkoLoop();
+}
+
+function plinkoLoop(){
+  const pockets=getPlinkoPockets();
+  activeBalls.forEach(b=>{
+    if(b.done)return;
+    b.vy+=0.35;b.x+=b.vx;b.y+=b.vy;
+    // Slight random drift each frame (makes it harder to predict)
+    b.vx+=(Math.random()-.5)*0.08;
+    PL_PINS.forEach(p=>{
+      const dx=b.x-p.x,dy=b.y-p.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<11){
+        const nx=dx/d,ny=dy/d;
+        // Add roughness - in insane mode ball bounces chaotically
+        b.vx=nx*2.5+(Math.random()-.5)*b.rough;
+        b.vy=Math.abs(b.vy)*.5+.9+(Math.random()*b.rough*.3);
+        b.x=p.x+nx*11;b.y=p.y+ny*11;
+      }
+    });
+    if(b.x<6){b.x=6;b.vx=Math.abs(b.vx);}
+    if(b.x>PLW-6){b.x=PLW-6;b.vx=-Math.abs(b.vx);}
+    if(b.y>=PLH-44){
+      b.done=true;
+      let pk=pockets[pockets.length-1];
+      for(const p of pockets){if(b.x>=p.x&&b.x<=p.x+p.w){pk=p;break;}}
+      const win=Math.floor(b.bet*pk.mult*totalCasinoMult());casinoSpins++;checkAchievements();
+      if(win>0)addMoney(win);
+      if(pk.mult===0)addLog(`[Plinko] ×0 - All lost! -${fmt(b.bet)}`,'lose');
+      else if(win>=b.bet)addLog(`[Plinko] ${pk.label} - Win! +${fmt(win)}`,'win');
+      else addLog(`[Plinko] ${pk.label} - ${fmt(win)} (lost ${fmt(b.bet-win)})`,'lose');
+    }
+  });
+  activeBalls=activeBalls.filter(b=>!b.done);
+  drawPlinkoStatic(activeBalls);
+  if(activeBalls.length>0){
+    plinkoAnimFrame=requestAnimationFrame(plinkoLoop);
+  }else{
+    plinkoAnimFrame=null;drawPlinkoStatic();
+  }
+}
+
+// ============================================================
+// SAVE / LOAD / LEADERBOARD (localStorage)
+// ============================================================
+const SAVE_KEY='rtb_save_v3';
+const LB_KEY='rtb_leaderboard_v3';
+
+function saveGame(){
+  const name=document.getElementById('lb-name-input').value.trim()||'Anonymous';
+  const state={money,totalClicks,perClick,perSec,prestigeCount,currentMult,loanDebt,
+    upgrades:upgrades.map(u=>({id:u.id,bought:u.bought})),
+    skills:skills.map(s=>({id:s.id,level:s.level})),
+    businesses:BUSINESSES.map(b=>({id:b.id,level:b.level,lastCollect:b.lastCollect})),
+    stocks:STOCKS.map(s=>({id:s.id,price:s.price,owned:s.owned})),
+    playerName:name,savedAt:Date.now(),
+    staffOwned,unlockedAchs,achMultBonus,casinoSpins,jackpotHits,totalEarned,totalOfflineEarned,totalLoaned,totalRepaid
+  };
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    updateLeaderboard(name,money,prestigeCount);
+    document.getElementById('save-indicator').textContent='✅ Saved!';
+    document.getElementById('save-indicator').className='save-indicator saved';
+    setTimeout(()=>{document.getElementById('save-indicator').textContent='Auto-saves every 30s';document.getElementById('save-indicator').className='save-indicator';},3000);
+    addLog(`[Save] Game saved as "${name}"`,'info');
+  }catch(e){addLog('[Save] Error: '+e.message,'lose');}
+}
+
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+    const s=JSON.parse(raw);
+    money=s.money||1000;totalClicks=s.totalClicks||0;perClick=s.perClick||1;perSec=s.perSec||0;
+    prestigeCount=s.prestigeCount||0;currentMult=s.currentMult||1.0;loanDebt=s.loanDebt||0;
+    if(s.upgrades)s.upgrades.forEach(u=>{const found=upgrades.find(x=>x.id===u.id);if(found)found.bought=u.bought;});
+    if(s.skills)s.skills.forEach(sv=>{const found=skills.find(x=>x.id===sv.id);if(found)found.level=sv.level||0;});
+    if(s.businesses)s.businesses.forEach(bv=>{const found=BUSINESSES.find(x=>x.id===bv.id);if(found){found.level=bv.level;found.lastCollect=bv.lastCollect;}});
+    if(s.stocks)s.stocks.forEach(sv=>{const found=STOCKS.find(x=>x.id===sv.id);if(found){found.price=sv.price;found.owned=sv.owned;}});
+    if(s.playerName)document.getElementById('lb-name-input').value=s.playerName;
+    if(s.staffOwned)staffOwned=s.staffOwned;
+    if(s.unlockedAchs)unlockedAchs=s.unlockedAchs;
+    if(s.achMultBonus)achMultBonus=s.achMultBonus;
+    casinoSpins=s.casinoSpins||0;jackpotHits=s.jackpotHits||0;
+    totalEarned=s.totalEarned||0;totalOfflineEarned=s.totalOfflineEarned||0;
+    totalLoaned=s.totalLoaned||0;totalRepaid=s.totalRepaid||0;
+    addLog('[Load] Save file loaded!','info');
+  }catch(e){addLog('[Load] Error: '+e.message,'lose');}
+}
+
+function resetGame(){
+  if(!confirm('Reset ALL progress? This cannot be undone!'))return;
+  localStorage.removeItem(SAVE_KEY);
+  money=1000;totalClicks=0;perClick=1;perSec=0;prestigeCount=0;currentMult=1.0;eventMult=1.0;eventMult_timer=0;loanDebt=0;loanAccruedSec=0;staffOwned={};unlockedAchs={};achMultBonus=1.0;casinoSpins=0;jackpotHits=0;totalEarned=0;totalOfflineEarned=0;totalLoaned=0;totalRepaid=0;
+  upgrades=UPGRADE_DEFS.map(u=>({...u,bought:false}));
+  skills=SKILL_DEFS.map(s=>({...s}));
+  BUSINESSES.forEach(b=>{b.level=0;b.lastCollect=0;});
+  STOCKS.forEach(s=>{s.owned=0;});
+  updateDisplay();updatePrestigeBanner();renderUpgrades();renderSkills();renderBusinesses();renderStocks();
+  addLog('[Reset] Game reset.','lose');
+}
+
+// Auto-save every 30s
+setInterval(()=>{
+  const name=document.getElementById('lb-name-input').value.trim();
+  if(name){saveGame();}
+},30000);
+
+function updateLeaderboard(name,score,prestige){
+  try{
+    let lb=JSON.parse(localStorage.getItem(LB_KEY)||'[]');
+    // Remove old entry for same name
+    lb=lb.filter(e=>e.name!==name);
+    lb.push({name,score,prestige,ts:Date.now()});
+    lb.sort((a,b)=>b.score-a.score);
+    lb=lb.slice(0,10);
+    localStorage.setItem(LB_KEY,JSON.stringify(lb));
+  }catch(e){}
+}
+
+function renderLeaderboard(){
+  try{
+    const lb=JSON.parse(localStorage.getItem(LB_KEY)||'[]');
+    const list=document.getElementById('leaderboard-list');list.innerHTML='';
+    if(lb.length===0){list.innerHTML='<div style="color:var(--dim);text-align:center;padding:20px">No scores yet. Save your game to appear here!</div>';return;}
+    const medals=['🥇','🥈','🥉'];const rankCls=['gold','silver','bronze'];
+    lb.forEach((e,i)=>{
+      const div=document.createElement('div');div.className='lb-row';
+      div.innerHTML=`<div class="lb-rank ${rankCls[i]||''}">${medals[i]||('#'+(i+1))}</div><div class="lb-name">${escHtml(e.name)}</div><div class="lb-money">${fmt(e.score)}<span class="lb-prestige">⭐×${e.prestige||0}</span></div>`;
+      list.appendChild(div);
+    });
+  }catch(e){document.getElementById('leaderboard-list').innerHTML='<div style="color:var(--red)">Error loading leaderboard</div>';}
+}
+
+function escHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// ============================================================
+// BANK SYSTEM
+// ============================================================
+// loanDebt is declared in GAME STATE above
+let loanAccruedSec = 0;    // seconds since last interest tick
+
+const INTEREST_RATE  = 0.05;  // 5% per minute
+const INTEREST_EVERY = 60;    // apply interest every 60 seconds
+
+function bankLog(msg, type=''){
+  const box = document.getElementById('bank-log');
+  if(!box) return;
+  const p = document.createElement('p');
+  p.style.cssText='padding:2px 0;border-bottom:1px solid #1e1e2e;';
+  p.style.color = type==='win'?'var(--green)':type==='lose'?'var(--red)':'var(--dim)';
+  p.textContent = `[${new Date().toLocaleTimeString('en')}] ${msg}`;
+  box.prepend(p);
+  while(box.children.length>80) box.lastChild.remove();
+}
+
+function maxLoanAmount(){
+  // Can borrow up to 2× current cash, minus current debt
+  return Math.max(0, Math.floor(money * 2 - loanDebt));
+}
+
+function setLoanPreset(frac){
+  document.getElementById('loan-amount').value = Math.max(1, Math.floor(maxLoanAmount()*frac));
+}
+function setRepayPreset(frac){
+  const maxRepay = Math.min(loanDebt, money);
+  document.getElementById('repay-amount').value = Math.max(1, Math.floor(maxRepay*frac));
+}
+
+function takeLoan(){
+  if(loanDebt > 0){ bankLog('Repay your current loan first!','lose'); return; }
+  const amt = parseInt(document.getElementById('loan-amount').value) || 0;
+  if(amt <= 0){ bankLog('Enter a valid amount.'); return; }
+  const maxAmt = maxLoanAmount();
+  if(amt > maxAmt){ bankLog(`Max you can borrow: ${fmt(maxAmt)}`,'lose'); return; }
+  loanDebt += amt;
+  money    += amt;
+  totalLoaned += amt;
+  checkAchievements();
+  updateDisplay();
+  updatePrestigeBanner();
+  updateBankUI();
+  bankLog(`Borrowed ${fmt(amt)} - total debt: ${fmt(loanDebt)}`,'win');
+  addLog(`[Bank] Borrowed ${fmt(amt)}. Debt: ${fmt(loanDebt)}`,'info');
+}
+
+function manualRepay(){
+  if(loanDebt <= 0){ bankLog('No debt to repay!'); return; }
+  const amt = parseInt(document.getElementById('repay-amount').value) || 0;
+  if(amt <= 0){ bankLog('Enter a valid amount.'); return; }
+  if(amt > money){ bankLog('Not enough cash!','lose'); return; }
+  const paid = Math.min(amt, loanDebt);
+  money    -= paid;
+  loanDebt -= paid;
+  if(loanDebt < 0) loanDebt = 0;
+  totalRepaid += paid;
+  checkAchievements();
+  updateDisplay();
+  updatePrestigeBanner();
+  updateBankUI();
+  bankLog(`Repaid ${fmt(paid)} - remaining debt: ${fmt(loanDebt)}`,'win');
+  addLog(`[Bank] Repaid ${fmt(paid)}. Remaining: ${fmt(loanDebt)}`,'info');
+}
+
+function doAutoRepay(){
+  if(loanDebt <= 0 || money <= 0) return;
+  // Auto-repay a random portion (20-80%) of debt if we can afford it
+  const frac  = 0.2 + Math.random() * 0.6;
+  const wantPay = Math.floor(loanDebt * frac);
+  const canPay  = Math.min(wantPay, money, loanDebt);
+  if(canPay < 1) return;
+  money    -= canPay;
+  loanDebt -= canPay;
+  if(loanDebt < 0) loanDebt = 0;
+  updateDisplay();
+  updatePrestigeBanner();
+  updateBankUI();
+  bankLog(`Auto-repaid ${fmt(canPay)} - remaining: ${fmt(loanDebt)}`,'win');
+  addLog(`[Bank] Auto-repaid ${fmt(canPay)}. Remaining: ${fmt(loanDebt)}`,'info');
+  showEventFlash(`🏦 Bank auto-repaid ${fmt(canPay)}!`,'#40c4ff','rgba(64,196,255,.1)');
+}
+
+// Interest accrual (every second, apply rate over 60s)
+// Auto-repay: random interval between 45-180 seconds when debt > 0 and money >= debt
+let nextAutoRepayIn = 0;
+function scheduleNextAutoRepay(){
+  nextAutoRepayIn = 45 + Math.floor(Math.random() * 135); // 45-180s
+}
+scheduleNextAutoRepay();
+
+setInterval(()=>{
+  if(loanDebt <= 0) return;
+
+  // Interest tick
+  loanAccruedSec++;
+  if(loanAccruedSec >= INTEREST_EVERY){
+    loanAccruedSec = 0;
+    const interest = Math.max(1, Math.ceil(loanDebt * INTEREST_RATE));
+    loanDebt += interest;
+    bankLog(`Interest charged: +${fmt(interest)} - debt now ${fmt(loanDebt)}`,'lose');
+    addLog(`[Bank] Interest +${fmt(interest)}. Debt: ${fmt(loanDebt)}`,'lose');
+    updateBankUI();
+  }
+
+  // Auto-repay countdown
+  if(loanDebt > 0 && money >= loanDebt){
+    nextAutoRepayIn--;
+    if(nextAutoRepayIn <= 0){
+      doAutoRepay();
+      scheduleNextAutoRepay();
+    }
+  } else {
+    // Reset timer if can't repay
+    if(nextAutoRepayIn <= 0) scheduleNextAutoRepay();
+  }
+}, 1000);
+
+function updateBankUI(){
+  const cashEl   = document.getElementById('bank-cash');
+  const debtEl   = document.getElementById('bank-debt');
+  const intEl    = document.getElementById('bank-interest');
+  const maxEl    = document.getElementById('bank-max');
+  const ratioEl  = document.getElementById('bank-ratio');
+  const barEl    = document.getElementById('bank-debt-bar');
+  if(!cashEl) return;
+
+  cashEl.textContent  = fmt(money);
+  debtEl.textContent  = fmt(loanDebt);
+  const interestAmt   = Math.ceil(loanDebt * INTEREST_RATE);
+  intEl.textContent   = fmt(interestAmt) + '/min';
+  maxEl.textContent   = fmt(maxLoanAmount());
+
+  const ratio = money > 0 ? Math.min(100, (loanDebt / money) * 100) : (loanDebt > 0 ? 100 : 0);
+  ratioEl.textContent = ratio.toFixed(1) + '%';
+  barEl.style.width   = ratio + '%';
+  // Color warning when debt exceeds cash
+  debtEl.style.color  = loanDebt > money ? '#ff1744' : loanDebt > 0 ? '#ff9800' : 'var(--red)';
+  const alertEl=document.getElementById('bank-alert');if(alertEl){if(loanDebt>money*1.5&&loanDebt>0){alertEl.style.display='block';alertEl.textContent='Warning: Debt exceeds cash! Interest keeps growing!';}else{alertEl.style.display='none';}}
+
+  // Disable borrow if maxLoan is 0
+  const borrowBtn = document.getElementById('borrow-btn');
+  if(borrowBtn){
+    if(loanDebt > 0){
+      borrowBtn.disabled = true;
+      borrowBtn.textContent = '🔒 Repay current loan to borrow again';
+      borrowBtn.style.background = '#2a2a40';
+      borrowBtn.style.color = 'var(--dim)';
+    } else {
+      borrowBtn.disabled = false;
+      borrowBtn.textContent = '💵 Borrow';
+      borrowBtn.style.background = '#00e676';
+      borrowBtn.style.color = '#000';
+    }
+  }
+}
+
+// Refresh bank UI every second when bank tab visible
+setInterval(()=>{
+  if(document.getElementById('page-bank').classList.contains('active')){
+    updateBankUI();
+  }
+}, 1000);
+
+
+// ============================================================
+// SOUND SYSTEM (Web Audio API - no external files needed)
+// ============================================================
+let soundOn = true;
+let audioCtx = null;
+function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, type, dur, vol=0.15){
+  if(!soundOn) return;
+  try{
+    const ctx=getAudio(), o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type=type; o.frequency.setValueAtTime(freq,ctx.currentTime);
+    g.gain.setValueAtTime(vol,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    o.start(ctx.currentTime); o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function sfxClick(){ playTone(440,'sine',0.08,0.08); }
+function sfxWin(){ playTone(880,'sine',0.15); setTimeout(()=>playTone(1100,'sine',0.15),100); }
+function sfxBigWin(){ [600,800,1000,1200].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.2,0.2),i*80)); }
+function sfxAchieve(){ [500,700,900,1200].forEach((f,i)=>setTimeout(()=>playTone(f,'triangle',0.25,0.25),i*70)); }
+function sfxPrestige(){ [400,500,700,1000,1400].forEach((f,i)=>setTimeout(()=>playTone(f,'sawtooth',0.18),i*90)); }
+function sfxLose(){ playTone(220,'sawtooth',0.2,0.1); }
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById('sound-toggle').textContent=soundOn?'🔊':'🔇';
+}
+
+// ============================================================
+// STAFF SYSTEM
+// ============================================================
+const STAFF_DEFS = [
+  // Normal
+  {id:'st1',name:'Intern',icon:'🧑',rarity:'normal',cost:500,desc:'All income +5%',effect:{type:'income_pct',val:0.05}},
+  {id:'st2',name:'Accountant',icon:'📒',rarity:'normal',cost:2000,desc:'Click power +10%',effect:{type:'click_pct',val:0.10}},
+  {id:'st3',name:'Secretary',icon:'📋',rarity:'normal',cost:5000,desc:'Passive +10%',effect:{type:'sec_pct',val:0.10}},
+  // Rare
+  {id:'st4',name:'Trader',icon:'📊',rarity:'rare',cost:20000,desc:'Stock gains +20%',effect:{type:'stock_pct',val:0.20}},
+  {id:'st5',name:'Robot Butler',icon:'🤖',rarity:'rare',cost:50000,desc:'Passive +20%',effect:{type:'sec_pct',val:0.20}},
+  {id:'st6',name:'Marketing VP',icon:'📣',rarity:'rare',cost:80000,desc:'All income +15%',effect:{type:'income_pct',val:0.15}},
+  // Epic
+  {id:'st7',name:'AI Analyst',icon:'🧠',rarity:'epic',cost:300000,desc:'Click power +40%',effect:{type:'click_pct',val:0.40}},
+  {id:'st8',name:'Quant Fund Mgr',icon:'💹',rarity:'epic',cost:500000,desc:'All income +30%',effect:{type:'income_pct',val:0.30}},
+  {id:'st9',name:'Lucky Charm',icon:'🍀',rarity:'epic',cost:700000,desc:'Casino wins +25%',effect:{type:'casino_pct',val:0.25}},
+  // Legendary
+  {id:'st10',name:'Hedge Fund King',icon:'👑',rarity:'legendary',cost:3000000,desc:'All income +60%',effect:{type:'income_pct',val:0.60}},
+  {id:'st11',name:'Time Traveler',icon:'⏳',rarity:'legendary',cost:5000000,desc:'Offline efficiency +100%',effect:{type:'offline_pct',val:1.00}},
+  {id:'st12',name:'Crypto Whale',icon:'🐋',rarity:'legendary',cost:10000000,desc:'Stock gains +50%',effect:{type:'stock_pct',val:0.50}},
+  // Mythic
+  {id:'st13',name:'God of Wealth',icon:'⚡',rarity:'mythic',cost:100000000,desc:'All income +150%',effect:{type:'income_pct',val:1.50}},
+  {id:'st14',name:'The Algorithm',icon:'🌐',rarity:'mythic',cost:500000000,desc:'Click power +200%',effect:{type:'click_pct',val:2.00}},
+  {id:'st15',name:'Infinity Oracle',icon:'♾️',rarity:'mythic',cost:2000000000,desc:'Everything x2',effect:{type:'income_pct',val:1.00}},
+];
+let staffOwned = {}; // id -> true
+
+function staffIncomeMult(){
+  let m=1;
+  STAFF_DEFS.filter(s=>staffOwned[s.id]).forEach(s=>{
+    if(s.effect.type==='income_pct') m+=s.effect.val;
+  });
+  return m;
+}
+function staffClickMult(){
+  let m=1;
+  STAFF_DEFS.filter(s=>staffOwned[s.id]).forEach(s=>{
+    if(s.effect.type==='click_pct') m+=s.effect.val;
+  });
+  return m;
+}
+function staffStockMult(){
+  let m=1;
+  STAFF_DEFS.filter(s=>staffOwned[s.id]).forEach(s=>{
+    if(s.effect.type==='stock_pct') m+=s.effect.val;
+  });
+  return m;
+}
+function staffCasinoMult(){
+  let m=1;
+  STAFF_DEFS.filter(s=>staffOwned[s.id]).forEach(s=>{
+    if(s.effect.type==='casino_pct') m+=s.effect.val;
+  });
+  return m;
+}
+function staffOfflineMult(){
+  let m=1;
+  STAFF_DEFS.filter(s=>staffOwned[s.id]).forEach(s=>{
+    if(s.effect.type==='offline_pct') m+=s.effect.val;
+  });
+  return m;
+}
+
+function renderStaff(){
+  const grid=document.getElementById('staff-grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  STAFF_DEFS.forEach(s=>{
+    const owned=!!staffOwned[s.id];
+    const canAfford=money>=s.cost;
+    const div=document.createElement('div');
+    div.className='staff-card'+(owned?' owned':'');
+    div.innerHTML=`
+      ${owned?'<div class="staff-owned-badge">HIRED</div>':''}
+      <div class="staff-rarity rarity-${s.rarity}">${s.rarity.toUpperCase()}</div>
+      <div style="font-size:1.6rem;margin-bottom:4px;">${s.icon}</div>
+      <div class="staff-name">${s.name}</div>
+      <div class="staff-desc">${s.desc}</div>
+      <div class="staff-cost">${owned?'<span style="color:var(--green)">Hired!</span>':fmt(s.cost)}</div>
+    `;
+    if(!owned){
+      div.style.opacity=canAfford?'1':'0.45';
+      div.onclick=()=>hireStaff(s.id);
+    }
+    grid.appendChild(div);
+  });
+}
+
+function hireStaff(id){
+  const s=STAFF_DEFS.find(x=>x.id===id);
+  if(!s||staffOwned[id]) return;
+  if(money<s.cost){addLog('Not enough funds!','lose');sfxLose();return;}
+  money-=s.cost;
+  staffOwned[id]=true;
+  sfxAchieve();
+  addLog(`[Staff] Hired ${s.name} (${s.rarity})!`,'info');
+  updateDisplay();updatePrestigeBanner();renderStaff();
+  checkAchievements();
+}
+
+// ============================================================
+// ACHIEVEMENT SYSTEM
+// ============================================================
+const ACHIEVEMENTS = [
+  // Money milestones
+  {id:'a1', name:'First Dollar',   icon:'💵', desc:'Earn your first $1',          reward:'+2% all income', multBonus:0.02, check:()=>totalEarned>=1},
+  {id:'a2', name:'Pocket Change',  icon:'🪙', desc:'Earn $1,000 total',           reward:'+2% all income', multBonus:0.02, check:()=>totalEarned>=1000},
+  {id:'a3', name:'Benjamin',       icon:'💯', desc:'Have $100 at once',           reward:'+3% all income', multBonus:0.03, check:()=>money>=100},
+  {id:'a4', name:'Thousandaire',   icon:'💰', desc:'Have $10,000 at once',        reward:'+3% all income', multBonus:0.03, check:()=>money>=10000},
+  {id:'a5', name:'Millionaire',    icon:'🤑', desc:'Have $1,000,000 at once',     reward:'+5% all income', multBonus:0.05, check:()=>money>=1e6},
+  {id:'a6', name:'Billionaire',    icon:'🏆', desc:'Have $1,000,000,000 at once', reward:'+5% all income', multBonus:0.05, check:()=>money>=1e9},
+  {id:'a7', name:'Trillionaire',   icon:'🌌', desc:'Have $1T at once',            reward:'+10% all income',multBonus:0.10, check:()=>money>=1e12},
+  // Click milestones
+  {id:'a8', name:'First Click',    icon:'👆', desc:'Click 1 time',                reward:'+2% click',      multBonus:0.02, check:()=>totalClicks>=1},
+  {id:'a9', name:'Clicker',        icon:'🖱️', desc:'Click 100 times',             reward:'+3% click',      multBonus:0.03, check:()=>totalClicks>=100},
+  {id:'a10',name:'Click Machine',  icon:'⚡', desc:'Click 1,000 times',           reward:'+5% click',      multBonus:0.05, check:()=>totalClicks>=1000},
+  {id:'a11',name:'Tap God',        icon:'🤚', desc:'Click 10,000 times',          reward:'+5% all income', multBonus:0.05, check:()=>totalClicks>=10000},
+  // Prestige
+  {id:'a12',name:'Reborn',         icon:'✨', desc:'Prestige once',               reward:'+5% all income', multBonus:0.05, check:()=>prestigeCount>=1},
+  {id:'a13',name:'Phoenix',        icon:'🔥', desc:'Prestige 5 times',            reward:'+10% all income',multBonus:0.10, check:()=>prestigeCount>=5},
+  {id:'a14',name:'Ascendant',      icon:'🌟', desc:'Prestige 10 times',           reward:'+10% all income',multBonus:0.10, check:()=>prestigeCount>=10},
+  {id:'a15',name:'Transcendent',   icon:'💫', desc:'Prestige 30 times (MAX)',     reward:'+20% all income',multBonus:0.20, check:()=>prestigeCount>=30},
+  // Business
+  {id:'a16',name:'Entrepreneur',   icon:'🚚', desc:'Open your first business',   reward:'+3% passive',    multBonus:0.03, check:()=>BUSINESSES.some(b=>b.level>0)},
+  {id:'a17',name:'Empire Builder',  icon:'🏛️', desc:'Open 5 different businesses',reward:'+5% passive',    multBonus:0.05, check:()=>BUSINESSES.filter(b=>b.level>0).length>=5},
+  {id:'a18',name:'Mogul',          icon:'🌍', desc:'Open all 10 businesses',     reward:'+10% all income',multBonus:0.10, check:()=>BUSINESSES.filter(b=>b.level>0).length>=10},
+  // Staff
+  {id:'a19',name:'First Hire',     icon:'🤝', desc:'Hire your first staff',      reward:'+3% all income', multBonus:0.03, check:()=>Object.keys(staffOwned).length>=1},
+  {id:'a20',name:'Small Team',     icon:'👥', desc:'Hire 5 staff members',       reward:'+5% all income', multBonus:0.05, check:()=>Object.keys(staffOwned).length>=5},
+  {id:'a21',name:'Full Roster',    icon:'🏟️', desc:'Hire all 15 staff',          reward:'+15% all income',multBonus:0.15, check:()=>Object.keys(staffOwned).length>=15},
+  // Casino
+  {id:'a22',name:'First Spin',     icon:'🎰', desc:'Play slots once',            reward:'+2% casino',     multBonus:0.02, check:()=>casinoSpins>=1},
+  {id:'a23',name:'High Roller',    icon:'🎲', desc:'Play slots 50 times',        reward:'+5% casino',     multBonus:0.05, check:()=>casinoSpins>=50},
+  {id:'a24',name:'Jackpot!',       icon:'💎', desc:'Hit a slot jackpot',         reward:'+5% all income', multBonus:0.05, check:()=>jackpotHits>=1},
+  // Offline
+  {id:'a25',name:'Night Owl',      icon:'🌙', desc:'Earn $10K while offline',    reward:'+5% offline',    multBonus:0.05, check:()=>totalOfflineEarned>=10000},
+  {id:'a26',name:'Passive King',   icon:'💤', desc:'Earn $1M while offline',     reward:'+10% offline',   multBonus:0.10, check:()=>totalOfflineEarned>=1e6},
+  // Loans
+  {id:'a27',name:'Leveraged',      icon:'🏦', desc:'Take your first loan',       reward:'+2% all income', multBonus:0.02, check:()=>totalLoaned>=1},
+  {id:'a28',name:'Debt Free',      icon:'✅', desc:'Fully repay a loan',         reward:'+3% all income', multBonus:0.03, check:()=>totalRepaid>=1},
+];
+
+let unlockedAchs = {};  // id -> true
+let achMultBonus = 1.0;
+let casinoSpins = 0, jackpotHits = 0;
+let totalEarned = 0, totalOfflineEarned = 0;
+let totalLoaned = 0, totalRepaid = 0;
+
+function checkAchievements(){
+  let newUnlock = false;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!unlockedAchs[a.id] && a.check()){
+      unlockedAchs[a.id]=true;
+      newUnlock=true;
+      achMultBonus += a.multBonus;
+      sfxAchieve();
+      showEventFlash('🏅 Achievement: '+a.name+' - '+a.reward,'#f5c842','rgba(245,200,66,.1)');
+      addLog('[Achievement] '+a.name+' unlocked! '+a.reward,'event');
+    }
+  });
+  if(newUnlock) renderAchievements();
+  document.getElementById('ach-count').textContent=Object.keys(unlockedAchs).length+'/'+ACHIEVEMENTS.length;
+  document.getElementById('ach-mult').textContent='x'+achMultBonus.toFixed(2);
+}
+
+function renderAchievements(){
+  const list=document.getElementById('ach-list');
+  if(!list) return;
+  list.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const done=!!unlockedAchs[a.id];
+    const div=document.createElement('div');
+    div.className='ach-row'+(done?' unlocked':'');
+    div.innerHTML=`
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-info">
+        <div class="ach-name">${done?a.name:'???'}</div>
+        <div class="ach-desc">${done?a.desc:a.desc}</div>
+        <div class="ach-reward">Reward: ${a.reward}</div>
+      </div>
+      <div class="${done?'ach-badge':'ach-locked-badge'}">${done?'DONE':'LOCKED'}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ============================================================
+// OFFLINE EARNINGS
+// ============================================================
+let totalOfflineBonus = 0;
+
+function calcOfflineEarnings(secondsAway){
+  const maxSecs = 8 * 3600; // max 8 hours
+  const capped  = Math.min(secondsAway, maxSecs);
+  const basePerSec = effectiveSec();
+  const offMult = staffOfflineMult();
+  // Achievement offline bonus
+  const achOff = unlockedAchs['a25'] ? 1.05 : 1.0;
+  const achOff2 = unlockedAchs['a26'] ? 1.10 : 1.0;
+  return Math.floor(basePerSec * capped * 0.5 * offMult * achOff * achOff2); // 50% efficiency offline
+}
+
+function showOfflineModal(secondsAway, earned){
+  const mins = Math.floor(secondsAway/60);
+  const hrs  = Math.floor(mins/60);
+  const sub  = document.getElementById('offline-sub');
+  sub.innerHTML = `
+    Away for <strong style="color:var(--gold)">${hrs>0?hrs+'h ':''} ${mins%60}m ${secondsAway%60}s</strong><br>
+    You earned: <strong style="color:var(--green);font-size:1.3em">${fmt(earned)}</strong><br>
+    <span style="font-size:.78rem;color:var(--dim)">(50% offline efficiency${staffOfflineMult()>1?' + Staff bonus':''})</span>
+  `;
+  document.getElementById('offline-modal').classList.add('show');
+}
+
+function closeOfflineModal(){
+  document.getElementById('offline-modal').classList.remove('show');
+}
+
+// ============================================================
+// EFFECTIVE MULTIPLIER HELPERS (updated to include staff/ach)
+// ============================================================
+// Override existing effectiveClick / effectiveSec with staff + ach bonuses
+
+// ============================================================
+// INIT
+// ============================================================
+loadGame();
+renderUpgrades();renderSkills();renderStocks();renderBusinesses();renderStaff();
+updatePrestigeBanner();updateDisplay();updateBankUI();
+// Offline earnings
+const _lastSave = (() => {
+  try{ const r=localStorage.getItem('rtb_save_v3'); return r?JSON.parse(r).savedAt||0:0; }catch(e){return 0;}
+})();
+const _awayMs = Date.now() - _lastSave;
+if(_lastSave>0 && _awayMs > 30000){
+  const _awaySec = Math.floor(_awayMs/1000);
+  const _offEarned = calcOfflineEarnings(_awaySec);
+  if(_offEarned > 0){
+    money += _offEarned;
+    totalEarned += _offEarned;
+    totalOfflineEarned += _offEarned;
+    updateDisplay();updatePrestigeBanner();
+    showOfflineModal(_awaySec, _offEarned);
+    addLog('[Offline] Earned '+fmt(_offEarned)+' while away','info');
+    checkAchievements();
+  }
+}
+renderStaff();renderAchievements();checkAchievements();
+addLog('Game loaded! Prestige your way to BILLIONS!','prestige');
+</script>
+
+</body>
+</html>
