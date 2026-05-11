@@ -416,7 +416,7 @@ select { background-color: #1a1a2e !important; color: #e8e8f0 !important; }
     <div class="ml">Earnings Multiplier</div>
     <div id="mult-val">×1.0</div>
     <div class="mult-bar-wrap"><div class="mult-bar-fill" id="mult-bar" style="width:0%"></div></div>
-    <div style="font-size:.68rem;color:var(--dim)">MAX×16</div>
+    <div style="font-size:.68rem;color:var(--dim)">MAX×1728</div>
   </div>
 
   <div class="card">
@@ -664,8 +664,8 @@ select { background-color: #1a1a2e !important; color: #e8e8f0 !important; }
 // ============================================================
 // PRESTIGE CONFIG
 // ============================================================
-const PRESTIGE_GOALS=[10000,100000,500000,2000000,5000000,10000000,30000000,80000000,200000000,500000000,1e9,3e9,8e9,2e10,5e10,1e11,3e11,8e11,2e12,5e12,1e13,3e13,8e13,2e14,5e14,1e15,3e15,8e15,2e16,5e16];
-const PRESTIGE_MULTS=[1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0];
+const PRESTIGE_GOALS=[10000,100000,500000,2000000,5000000,10000000,30000000,80000000,200000000,500000000,1000000000,3000000000,8000000000,20000000000,50000000000,100000000000,300000000000,800000000000,2000000000000,5000000000000,50000000000000,150000000000000,400000000000000,1e15,2.5e15,5e15,1.5e16,4e16,1e17,2.5e17];
+const PRESTIGE_MULTS=[1.0,5.0,8.0,12.0,17.0,23.0,30.0,38.0,48.0,60.0,75.0,92.0,112.0,135.0,162.0,193.0,229.0,270.0,317.0,371.0,432.0,502.0,581.0,671.0,773.0,888.0,1018.0,1165.0,1330.0,1516.0,1728.0];
 
 // ============================================================
 // GAME STATE
@@ -734,7 +734,13 @@ let plinkoRisk='low';
 // FORMAT (extended)
 // ============================================================
 function fmt(n){
+  if(n===Infinity||isNaN(n))return '$∞';
   n=Math.floor(n);
+  if(n>=1e33)return'$'+(n/1e33).toFixed(2)+'Dc';
+  if(n>=1e30)return'$'+(n/1e30).toFixed(2)+'No';
+  if(n>=1e27)return'$'+(n/1e27).toFixed(2)+'Oc';
+  if(n>=1e24)return'$'+(n/1e24).toFixed(2)+'Sp';
+  if(n>=1e21)return'$'+(n/1e21).toFixed(2)+'Sx';
   if(n>=1e18)return'$'+(n/1e18).toFixed(2)+'Qi';
   if(n>=1e15)return'$'+(n/1e15).toFixed(2)+'Qa';
   if(n>=1e12)return'$'+(n/1e12).toFixed(2)+'T';
@@ -1843,3 +1849,5 @@ addLog('Game loaded! Prestige your way to BILLIONS!','prestige');
 <!-- admax -->
 </body>
 </html>
+    
+
